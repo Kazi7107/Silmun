@@ -950,8 +950,9 @@ body > .foot{flex-shrink:0}
   /* Field values wrap instead of ending in "Under Inve…" / "Closed Comple…" */
   .fld .v,.tile .v{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 }
-/* Long button labels (thanks.html "See the 8 Vulnerability Remediation use cases")
-   ran past the right edge: let a pill wrap to two lines rather than overflow. */
+/* Long button labels (thanks.html "See the 8 Vulnerability Remediation use cases",
+   about.html "Example: Vulnerability Remediation →" at 320px) ran past the right
+   edge: let a pill wrap to two lines rather than overflow. */
 @media (max-width:600px){
-  .actions .pill{max-width:100%;white-space:normal;text-align:center;line-height:1.25;padding-block:10px}
+  main .pill{max-width:100%;white-space:normal;text-align:center;line-height:1.25;padding-block:10px}
 }
