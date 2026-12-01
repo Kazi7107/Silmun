@@ -869,3 +869,57 @@ html:not(.mo) .marq-in > :nth-child(n+11){display:none}
 @media (pointer:coarse){
   .foot-cols a,.motion-btn,.abtn,.pill-sm{min-height:44px}
 }
+
+/* ---------- Audit §2: visual & WCAG ---------- */
+/* Modules panel: the open island sits over the hero headline. At .82 the big dark
+   glyphs showed through the blur behind the "Source to Pay" row. .94 keeps the glass
+   (blur, sheen, rim) but stops the headline reading through the panel. */
+.isl{--i-bg-open:rgba(255,255,255,.94)}
+@media (prefers-reduced-transparency:reduce){.isl{--i-bg-open:#fff}}
+/* Sticky footer: on short pages (404, thanks) the dark footer ended mid-screen with
+   the backdrop showing beneath it. main grows to fill; body::before stays fixed. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body > main{flex:1 0 auto}
+body > .foot{flex-shrink:0}
+
+/* ---------- Audit §3: UI components ---------- */
+/* Platform map (index #modules): never a scrollbar. The 860px map is shown at full size
+   where it fits and zoomed down to fit the column between 761px and 940px; it is hidden
+   below 761px (see the 760px breakpoint). overflow:visible also stops the queue's shadow
+   being clipped at the bottom edge. */
+.pm-wrap{overflow:visible}
+@media (max-width:940px){.pm{zoom:.86}}
+@media (max-width:804px){.pm{zoom:.8}}
+
+/* Use-case detail (security-operations): text-only now, so at desktop it becomes a
+   two-column composition: summary left, steps / approval / tables right */
+@media (min-width:1000px){
+  .detail .txt{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto 1fr auto auto;column-gap:clamp(32px,4vw,56px);row-gap:14px;align-items:start}
+  .detail .txt > .chips{grid-column:1;grid-row:1}
+  .detail .txt > h3{grid-column:1;grid-row:2;margin:0}
+  .detail .txt > p{grid-column:1;grid-row:3 / span 3}
+  .detail .txt > div:nth-child(4){grid-column:2;grid-row:1 / span 3}
+  .detail .txt > div:nth-child(4) > .dstep:first-child{border-top:0;padding-top:0}
+  .detail .txt > .youok{grid-column:2;grid-row:4}
+  .detail .txt > .recs{grid-column:2;grid-row:5}
+}
+
+/* Source to Pay areas: plain tags, not pill buttons */
+.area-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.area-tags li{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink2);cursor:default}
+.area-tags li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--aqua);flex:none}
+
+/* Support page: two-column hub (the .solo column rule was overriding .solo-grid) */
+.solo .wrap.solo-grid{flex-direction:row;align-items:flex-start}
+.sup-hub{margin-top:6px;padding:clamp(20px,2.5vw,28px);display:flex;flex-direction:column;gap:14px;width:100%;max-width:520px}
+.sup-h{margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.sup-h + *{margin-top:-4px}
+.sup-plans{margin:0 0 8px;display:flex;flex-direction:column}
+.sup-plans > div{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line4)}
+.sup-plans dt{font-size:13px;color:var(--dim)}
+.sup-plans dd{margin:0;font-size:15.5px;font-weight:600;color:var(--ink)}
+.sup-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sup-links li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line4)}
+.sup-links a{font-weight:600;color:var(--teal);text-decoration:none;align-self:flex-start}
+.sup-links a:hover{text-decoration:underline}
+.sup-links li > span{font-size:14px;color:var(--dim)}
