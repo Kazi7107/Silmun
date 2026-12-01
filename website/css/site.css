@@ -923,3 +923,35 @@ body > .foot{flex-shrink:0}
 .sup-links a{font-weight:600;color:var(--teal);text-decoration:none;align-self:flex-start}
 .sup-links a:hover{text-decoration:underline}
 .sup-links li > span{font-size:14px;color:var(--dim)}
+
+/* ---------- Audit §4: mobile ---------- */
+/* Mobile header pill: at the shared glass tint (.64 → .36) the page text scrolling
+   under it read through beside the logo. A denser tint plus a stronger blur keeps the
+   glass sheen but leaves nothing legible behind "silmun" and the Menu button. */
+@media (max-width:860px){
+  .mh-pill{background:linear-gradient(145deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 100%);-webkit-backdrop-filter:blur(32px) saturate(180%);backdrop-filter:blur(32px) saturate(180%)}
+}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .mh-pill{background:rgba(255,255,255,.97)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .mh-pill{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* Record window title bar on phones: dots, "silmun" and Pause stay on the first row;
+   the agent status / state chip drops to a second row instead of pushing Pause off
+   the right edge (it was clipped by main's overflow:clip at every width up to 414px). */
+@media (max-width:760px){
+  .win-top{flex-wrap:wrap;column-gap:10px;row-gap:0;padding-block:4px}
+  .win-top::after{content:"";order:2;flex-basis:100%;height:0}
+  .win-top .work,.win-top > .chip{order:3;margin:0 0 6px !important;min-width:0}
+  .win-top .work{white-space:normal}
+  .win-top .motion-btn{margin-left:auto}
+  /* Field values wrap instead of ending in "Under Inve…" / "Closed Comple…" */
+  .fld .v,.tile .v{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+}
+/* Long button labels (thanks.html "See the 8 Vulnerability Remediation use cases")
+   ran past the right edge: let a pill wrap to two lines rather than overflow. */
+@media (max-width:600px){
+  .actions .pill{max-width:100%;white-space:normal;text-align:center;line-height:1.25;padding-block:10px}
+}
