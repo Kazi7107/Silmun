@@ -956,3 +956,75 @@ body > .foot{flex-shrink:0}
 @media (max-width:600px){
   main .pill{max-width:100%;white-space:normal;text-align:center;line-height:1.25;padding-block:10px}
 }
+
+/* ---------- UI structural pass ---------- */
+/* Solo CTA bands (about, security): .cta .l carries flex:1 1 380px, which in the
+   column layout became a 380px minimum HEIGHT and left ~230px of empty band under
+   the button. Size to content instead, and hold the paragraph to a readable measure. */
+.cta-solo .l{flex:0 1 auto}
+.cta .l p{max-width:36em}
+.cta-solo .l p{margin-inline:auto}
+.nw{white-space:nowrap}
+
+/* Numbered rows: the index sat at the vertical middle of the row, beside the body
+   copy. Pin it to the heading's first line (h3 24px × 1.2). */
+.why .n{align-self:start;line-height:28.8px}
+/* Field tiles in the "Speaks ServiceNow" visual wrap instead of "Under Investigati…" */
+.vis-grid .fld .v{white-space:normal;overflow:visible;text-overflow:clip}
+
+/* Record title bar: "agent  is working" had the flex gap plus a no-break space */
+.win-top .work{gap:0}
+.win-top .work > .dot{margin-right:8px}
+
+/* Readable measure: FAQ answers ran ~92 characters a line; pricing data notes ran
+   the full container (~160ch) and ended on a two-word orphan */
+details p,details .dbody{max-width:36em}
+.center > p.note{max-width:68ch;text-wrap:balance}
+
+/* Agent cards (index #modules): the price and "See the agent →" sat side by side in
+   one card and stacked in the next. Stack them everywhere so every card's link sits
+   on the same bottom line. */
+.modc .ft{flex-direction:column;align-items:flex-start;gap:4px}
+/* Before/after cards (catalog #why): line the "With Silmun" labels up across cards
+   whatever the length of the "Today" line above them */
+@supports (grid-template-rows:subgrid){
+  .mods > div.modc:not(:has(.top)){display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:10px;align-content:start}
+}
+div.modc:hover{transform:none}
+
+/* About "two ways to run" cards: the example buttons sit on the same bottom line */
+.pcard > .pill:last-child{margin-top:auto!important}
+
+/* Pricing bullets: the marker sat in the middle of two-line items */
+.plan li{align-items:baseline}
+
+/* Library rows (about): a fixed status column so the middle column starts at the same
+   x on every row ("In development" is wider than "Published") */
+@media (min-width:761px){
+  .lib-row{grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 8.5rem}
+  .lib-row > .chip,.lib-row > :last-child{justify-self:end}
+}
+
+/* One card-grid gap: approval-flow steps used 12px against 16px everywhere else */
+.af{gap:16px}
+
+/* Solo heroes (thanks, 404) use the same 52px hero buttons as the centred heroes */
+.solo .actions .pill{min-height:52px;padding-inline:26px;font-size:16px}
+
+/* Footer logo link: 44px target like the header logo */
+.foot .brand{min-height:44px;align-self:flex-start}
+
+@media (max-width:600px){
+  /* Hero approval card on phones: it was indented under the avatar column, leaving
+     ~240px, so "Approve" and "Change group" stacked. Let it span the record width. */
+  .win .prop{align-self:stretch;width:auto;margin:6px 0 -80px -46px}
+  /* Field tiles two-up rather than one tall column */
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){
+  /* Button rows that wrap on phones fill the row evenly instead of leaving a short
+     button beside a long one */
+  main .actions > .pill{flex:1 1 auto}
+}
+/* Use-case card link: a 44px target on touch */
+@media (pointer:coarse){ .ucard .l > a{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start} }
