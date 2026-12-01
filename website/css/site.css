@@ -138,7 +138,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .isl-plus::after{transform:rotate(90deg)}
 [aria-expanded="true"] > .isl-plus{transform:rotate(135deg)}
 
-.isl a.isl-cta{justify-self:end;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 6px 0 18px;border-radius:21px;background:var(--i-cta);color:var(--i-cta-ink);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .2s ease}
+.isl a.isl-cta{justify-self:end;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:42px;padding:0 18px;border-radius:21px;background:var(--i-cta);color:var(--i-cta-ink);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .2s ease}
 .isl-cta span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(127,160,160,.22);font-size:13px;transition:transform .3s var(--ease)}
 .isl a.isl-cta:hover{background:var(--i-cta-hover);color:var(--i-cta-ink)}
 .isl-cta:hover span{transform:rotate(45deg)}
@@ -217,7 +217,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .msheet .ms-co a[aria-current]{border-color:var(--accent);color:var(--accent)}
 .msheet .ms-co a:active{background:rgba(230,238,238,.1)}
 
-.msheet-cta{position:relative;margin-top:auto;padding:28px 16px 16px}
+.msheet-cta{position:relative;margin-top:auto;padding:28px 20px 16px}
 .msheet .pill-sheet{display:flex;width:100%;justify-content:center;min-height:56px;border-radius:28px;background:var(--accent);border-color:var(--accent);color:var(--deep);box-shadow:none}
 .msheet :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:22px}
 
