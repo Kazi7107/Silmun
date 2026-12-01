@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo');</script>
-    <link rel="stylesheet" href="css/site.css?v=20261116a">
+    <link rel="stylesheet" href="css/site.css?v=20261201a">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,7 @@
         <button class="isl-link is-here" type="button" aria-expanded="false" aria-controls="isl-modules" data-island-toggle>Modules <span class="isl-plus" aria-hidden="true"></span></button>
         <a class="isl-link" href="about.html">About us</a>
         <a class="isl-link" href="support.html">Support</a>
+        <a class="isl-link" href="security.html">Security</a>
         <a class="isl-link" href="index.html#contact">Contact</a>
       </nav>
       <a class="isl-cta" href="catalog-automation.html#demo" data-event="Demo click" data-event-agent="catalog">Book a demo</a>
@@ -70,7 +71,7 @@
     <a class="ms-mod" href="security-operations.html" style="--d:2"><span class="ms-n">02</span><span><span class="ms-nm">Vulnerability Remediation</span><span class="ms-sub">Security Operations</span></span><span class="ms-tag">Live</span></a>
     <a class="ms-mod ms-later" href="source-to-pay.html" style="--d:3"><span class="ms-n">03</span><span><span class="ms-nm">Source to Pay</span><span class="ms-sub">Finance &amp; Supply Chain</span></span><span class="ms-tag">Next</span></a>
     <p class="msheet-sec" style="--d:4">Company</p>
-    <div class="ms-co" style="--d:5"><a href="about.html">About us</a><a href="support.html">Support</a><a href="index.html#contact" data-menu-close>Contact</a></div>
+    <div class="ms-co" style="--d:5"><a href="about.html">About us</a><a href="security.html">Security &amp; Trust</a><a href="support.html">Support</a><a href="index.html#contact" data-menu-close>Contact</a></div>
   </nav>
   <div class="msheet-cta" style="--d:6"><a class="pill-sheet" href="catalog-automation.html#demo" data-menu-close data-event="Demo click" data-event-agent="catalog" style="background:#72C49A;color:#0E2A31">Book a demo</a></div>
 </div>
@@ -81,7 +82,7 @@
     <span class="eyebrow"><span class="dot live"></span>ITSM · Catalog Automation</span>
     <h1 class="h1 h1-md">Describe it. Review it. <span class="em">Ship</span> the catalog item.</h1>
     <p class="lede" style="max-width:36em">Describe the catalog item in plain words. You get a draft with every variable, its type, choices, help text and mandatory flag to review. Nothing is written to your catalog until you say so.</p>
-    <div class="actions"><a class="pill pill-dark" href="#demo" data-event="Demo click" data-event-agent="catalog">Book a demo</a><a class="pill pill-line" href="#how">Watch the demo</a></div>
+    <div class="actions"><a class="pill pill-dark" href="#demo" data-event="Demo click" data-event-agent="catalog">Book a demo</a><a class="pill pill-line" href="#how">See how it works</a></div>
     <span class="note">From $19 / month · No Now Assist SKU needed · Your own OpenAI key, and only the description you type leaves your instance</span>
   </div>
   <div class="wrap" style="margin-top:clamp(40px,5vw,64px)">
@@ -105,7 +106,7 @@
             <div class="prop" data-h="prop">
               <div class="prop-h"><b data-h="ask">Create catalog item “New Hire Laptop” in Hardware?</b><span class="chip c-amber" data-h="pchip">Awaiting approval</span></div>
               <span style="font-size:14px;color:var(--muted)" data-h="why">4 variables: 1 Select Box (2 choices), 1 mandatory Multi Line Text. No duplicate found.</span>
-              <div class="actions" style="gap:8px" data-h="btns"><button class="abtn abtn-go ring" type="button" data-approve data-h="go">Build Item</button><button class="abtn abtn-alt" type="button" data-approve data-h="alt">Edit draft</button></div>
+              <div class="actions" style="gap:8px" data-h="btns"><button class="abtn abtn-go ring" type="button" data-approve data-h="go">Build Item</button><button class="abtn abtn-alt" type="button" data-alt data-h="alt">Edit draft</button></div>
               <div class="msg" style="align-items:center" data-h="done" hidden><span class="av av-you" aria-hidden="true">YOU</span><span style="font-size:14px"><b>Approved by you.</b> <span data-h="after">Catalog item created with its variables. The request is linked to it.</span></span></div>
             </div>
             <p class="sr-only" aria-live="polite" data-h="live"></p>
@@ -122,7 +123,7 @@
 <section class="sec" id="what" data-reveal>
   <div class="wrap">
     <div class="split">
-      <div><p class="kick">What it does</p><h2 class="h2">Catalog items in minutes, <span class="em">not afternoons.</span></h2></div>
+      <div><p class="kick">What it does</p><h2 class="h2">Catalog items in minutes, not afternoons.</h2></div>
       <p>One sentence in. A complete draft back: the catalog item record plus its variables, with type, question text, choices, help text, mandatory flag and order.</p>
     </div>
     <div>
@@ -139,7 +140,7 @@
   <div class="wrap">
     <div class="center">
       <p class="kick">Why us</p>
-      <h2 class="h2">Stop building catalog items <span class="em">by hand.</span></h2>
+      <h2 class="h2">Stop building catalog items by hand.</h2>
       <p class="sub">No Now Assist SKU. Only the description you type leaves your instance.</p>
     </div>
     <div class="mods">
@@ -155,14 +156,10 @@
   <div class="wrap">
     <div class="center">
       <p class="kick">How it works</p>
-      <h2 class="h2">Set up once, <span class="em">then just describe.</span></h2>
-      <p class="sub">The demo shows a real item built from one sentence.</p>
+      <h2 class="h2">Set up once, then just describe.</h2>
+      <p class="sub">An admin sets it up once. After that, every catalog item starts as one sentence.</p>
     </div>
-    <div class="card" style="margin-top:44px;padding:clamp(16px,2vw,24px);border-radius:24px">
-      <!-- Open item: demo video. Replace the placeholder with the real player. -->
-      <div class="video"><button class="play" type="button" aria-label="Play demo video (coming soon)" disabled><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M3 2 L20 12 L3 22 Z" fill="#0E2A31"></path></svg></button><span class="lab">[VIDEO] Demo · recorded by the team</span></div>
-      <div class="chaps"><span><b>0:00</b>Describe</span><span><b>0:40</b>Review</span><span><b>1:20</b>Build Item</span><span><b>1:50</b>In the portal</span></div>
-    </div>
+    <!-- Open item: demo video. Add the recorded demo here (with its chapters) once it exists. -->
     <div class="af af-3">
       <div class="afc"><div class="top"><span class="n">1</span><span class="chip c-grey">Once</span></div><b>Install from the ServiceNow Store</b><span>An admin installs the scoped app from the Application Manager, like any Store app.</span></div>
       <div class="afc"><div class="top"><span class="n">2</span><span class="chip c-grey">Once</span></div><b>Add your OpenAI key</b><span>Paste it once in the app's settings. It's stored encrypted in your instance and never sent to the browser.</span></div>
@@ -176,17 +173,17 @@
   <div class="wrap">
     <div class="center">
       <p class="kick">Pricing</p>
-      <h2 class="h2">Three plans. <span class="em">Pick what you need.</span></h2>
+      <h2 class="h2">Three plans. Pick what you need.</h2>
       <p class="sub">OpenAI usage bills to your own account on every plan.</p>
     </div>
-    <div class="plans"><div class="plan"><span class="nm"><b>Essential</b></span><span class="for">For a team building its first items</span><span class="amt">$19<small> / month</small></span><ul><li><span class="mono">··</span>Generate catalog items and variables from text</li><li><span class="mono">··</span>Review and edit variables before building</li><li><span class="mono">··</span>Up to 25 catalog items a month</li><li><span class="mono">··</span>Email support, 1 business day</li></ul><a class="pill pill-line" href="#demo" data-event="Plan click" data-event-agent="catalog" data-event-plan="Essential">Start with Essential &#8594;</a></div><div class="plan hot"><span class="nm"><b>Pro</b><span class="chip c-aqua">Most popular</span></span><span class="for">For catalog teams shipping every week</span><span class="amt">$49<small> / month</small></span><ul><li class="inc">Everything in Essential, plus</li><li><span class="mono">··</span>Unlimited items</li><li><span class="mono">··</span>Duplicate detection and overwrite control</li><li><span class="mono">··</span>Full generation log for audit</li></ul><a class="pill pill-white" href="#demo" data-event="Plan click" data-event-agent="catalog" data-event-plan="Pro">Start with Pro &#8594;</a></div><div class="plan"><span class="nm"><b>Enterprise</b></span><span class="for">For large catalogs across instances</span><span class="amt">$249<small> / month</small></span><ul><li class="inc">Everything in Pro, plus</li><li><span class="mono">··</span>Sub-production and production instances</li><li><span class="mono">··</span>Guided onboarding session</li><li><span class="mono">··</span>1-hour response on critical issues</li></ul><a class="pill pill-line" href="index.html#contact">Talk to us &#8594;</a></div></div>
+    <div class="plans"><div class="plan"><span class="nm"><b>Essential</b></span><span class="for">For a team building its first items</span><span class="amt">$19<small> / month</small></span><ul><li><span class="mono">··</span>Generate catalog items and variables from text</li><li><span class="mono">··</span>Review and edit variables before building</li><li><span class="mono">··</span>Up to 25 catalog items a month</li><li><span class="mono">··</span>Email support, 1 business day</li></ul><a class="pill pill-line" href="#demo" data-event="Plan click" data-event-agent="catalog" data-event-plan="Essential">Start with Essential &#8594;</a></div><div class="plan hot"><span class="nm"><b>Pro</b></span><span class="for">For catalog teams shipping every week</span><span class="amt">$49<small> / month</small></span><ul><li class="inc">Everything in Essential, plus</li><li><span class="mono">··</span>Unlimited items</li><li><span class="mono">··</span>Duplicate detection and overwrite control</li><li><span class="mono">··</span>Full generation log for audit</li></ul><a class="pill pill-white" href="#demo" data-event="Plan click" data-event-agent="catalog" data-event-plan="Pro">Start with Pro &#8594;</a></div><div class="plan"><span class="nm"><b>Enterprise</b></span><span class="for">For large catalogs across instances</span><span class="amt">$249<small> / month</small></span><ul><li class="inc">Everything in Pro, plus</li><li><span class="mono">··</span>Sub-production and production instances</li><li><span class="mono">··</span>Guided onboarding session</li><li><span class="mono">··</span>1-hour response on critical issues</li></ul><a class="pill pill-line" href="index.html#contact">Talk to us &#8594;</a></div></div>
   </div>
 </section>
 
 <!-- FAQ -->
 <section class="sec" data-reveal>
   <div class="wrap faq">
-    <div><p class="kick">FAQ</p><h2 class="h2">Before you <span class="em">install it.</span></h2></div>
+    <div><p class="kick">FAQ</p><h2 class="h2">Before you install it.</h2></div>
     <div>
 <details open><summary>Will it build things without us?<span class="pl" aria-hidden="true">+</span></summary><p>No. Nothing is written to sc_cat_item or its variables until you click Build Item.</p></details>
 <details><summary>Is our data safe?<span class="pl" aria-hidden="true">+</span></summary><p>Only the description you type leaves your instance. No record data, user data or PII is sent, by design.</p></details>
@@ -233,6 +230,6 @@
   </div>
   <div class="wrap foot-legal">&copy; <span data-year>2026</span> Silmun · ServiceNow is a trademark of ServiceNow, Inc.</div>
 </footer>
-<script type="module" src="js/site.js?v=20261116a"></script>
+<script type="module" src="js/site.js?v=20261201a"></script>
   </body>
 </html>

@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo');</script>
-    <link rel="stylesheet" href="css/site.css?v=20261116a">
+    <link rel="stylesheet" href="css/site.css?v=20261201a">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Silmun","url":"https://silmun.com/","logo":"https://silmun.com/favicon.svg","description":"AI agents for ServiceNow, published as scoped apps on the ServiceNow Store."}</script>
   </head>
   <body>
@@ -39,6 +39,7 @@
         <button class="isl-link" type="button" aria-expanded="false" aria-controls="isl-modules" data-island-toggle>Modules <span class="isl-plus" aria-hidden="true"></span></button>
         <a class="isl-link" href="about.html">About us</a>
         <a class="isl-link" href="support.html">Support</a>
+        <a class="isl-link" href="security.html">Security</a>
         <a class="isl-link" href="index.html#contact">Contact</a>
       </nav>
       <a class="isl-cta" href="index.html#contact" data-event="Demo click">Book a demo</a>
@@ -71,7 +72,7 @@
     <a class="ms-mod" href="security-operations.html" style="--d:2"><span class="ms-n">02</span><span><span class="ms-nm">Vulnerability Remediation</span><span class="ms-sub">Security Operations</span></span><span class="ms-tag">Live</span></a>
     <a class="ms-mod ms-later" href="source-to-pay.html" style="--d:3"><span class="ms-n">03</span><span><span class="ms-nm">Source to Pay</span><span class="ms-sub">Finance &amp; Supply Chain</span></span><span class="ms-tag">Next</span></a>
     <p class="msheet-sec" style="--d:4">Company</p>
-    <div class="ms-co" style="--d:5"><a href="about.html">About us</a><a href="support.html">Support</a><a href="index.html#contact" data-menu-close>Contact</a></div>
+    <div class="ms-co" style="--d:5"><a href="about.html">About us</a><a href="security.html">Security &amp; Trust</a><a href="support.html">Support</a><a href="index.html#contact" data-menu-close>Contact</a></div>
   </nav>
   <div class="msheet-cta" style="--d:6"><a class="pill-sheet" href="index.html#contact" data-menu-close data-event="Demo click" style="background:#72C49A;color:#0E2A31">Book a demo</a></div>
 </div>
@@ -112,7 +113,7 @@
             <div class="prop" data-h="prop">
               <div class="prop-h"><b data-h="ask">Set assignment group to Linux Ops?</b><span class="chip c-amber" data-h="pchip">Awaiting approval</span></div>
               <span style="font-size:14px;color:var(--muted)" data-h="why">The CI has no support group. The application service it runs is supported by Linux Ops. Remediation target is in 7 days.</span>
-              <div class="actions" style="gap:8px" data-h="btns"><button class="abtn abtn-go ring" type="button" data-approve data-h="go">Approve</button><button class="abtn abtn-alt" type="button" data-approve data-h="alt">Change group</button></div>
+              <div class="actions" style="gap:8px" data-h="btns"><button class="abtn abtn-go ring" type="button" data-approve data-h="go">Approve</button><button class="abtn abtn-alt" type="button" data-alt data-h="alt">Change group</button></div>
               <div class="msg" style="align-items:center" data-h="done" hidden><span class="av av-you" aria-hidden="true">YOU</span><span style="font-size:14px"><b>Approved by you.</b> <span data-h="after">Assignment group set to Linux Ops. The agent will verify closure against the next scan import.</span></span></div>
             </div>
             <p class="sr-only" aria-live="polite" data-h="live"></p>
@@ -147,7 +148,7 @@
 <section class="sec" data-reveal>
   <div class="wrap">
     <div class="split">
-      <div><p class="kick">Why Silmun</p><h2 class="h2">Built by people who've spent years <span class="em">inside ServiceNow instances.</span></h2></div>
+      <div><p class="kick">Why Silmun</p><h2 class="h2">Built by people who've spent years inside ServiceNow instances.</h2></div>
       <p>We're a ServiceNow Build Partner, and we know where the platform's rules run out. Our agents pick up the work that falls between your assignment rules, target rules and flows: the VI no rule matched, the remediation task stuck behind a failed change, the patch nobody verified against the scanner.</p>
     </div>
     <div>
@@ -164,7 +165,7 @@
   <div class="wrap">
     <div class="center">
       <p class="kick">The agents</p>
-      <h2 class="h2">One agent per job. <span class="em">One place to approve.</span></h2>
+      <h2 class="h2">One agent per job. One place to approve.</h2>
       <p class="sub">Each agent is scoped to its own application and tables. Every proposal lands in one approval queue.</p>
     </div>
     <div class="pm-wrap" aria-hidden="true">
@@ -204,7 +205,7 @@
   <div class="wrap" data-uc-tabs>
     <div class="center">
       <p class="kick">Use cases</p>
-      <h2 class="h2">What teams hand to <span class="em">Silmun.</span></h2>
+      <h2 class="h2">What teams hand to Silmun.</h2>
       <p class="sub">Pick one to see what the agent does and what it asks you.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Use cases"><button class="tab" type="button" role="tab" id="uct-0" aria-controls="uc-panel" aria-selected="true" tabindex="0"><span class="tn">1</span>Find an owner</button><button class="tab" type="button" role="tab" id="uct-1" aria-controls="uc-panel" aria-selected="false" tabindex="-1"><span class="tn">2</span>Explain a stuck fix</button><button class="tab" type="button" role="tab" id="uct-2" aria-controls="uc-panel" aria-selected="false" tabindex="-1"><span class="tn">3</span>Verify a patch</button><button class="tab" type="button" role="tab" id="uct-3" aria-controls="uc-panel" aria-selected="false" tabindex="-1"><span class="tn">4</span>Unclassed hardware</button><button class="tab" type="button" role="tab" id="uct-4" aria-controls="uc-panel" aria-selected="false" tabindex="-1"><span class="tn">5</span>Build a catalog item</button><button class="tab" type="button" role="tab" id="uct-5" aria-controls="uc-panel" aria-selected="false" tabindex="-1"><span class="tn">6</span>Catch duplicates</button></div>
@@ -222,7 +223,7 @@
 <!-- HOW IT WORKS -->
 <section class="sec sec-flush" id="control" data-reveal>
   <div class="wrap">
-    <div class="center"><p class="kick">How it works</p><h2 class="h2">The agent does the work. <span class="em">You make the call.</span></h2></div>
+    <div class="center"><p class="kick">How it works</p><h2 class="h2">The agent does the work. You make the call.</h2></div>
     <div class="cards cards-3" style="margin-top:44px">
       <div class="card pcard"><b>Inside your instance.</b><p class="p">Installed as a scoped application. It runs with the roles you grant it and is bound by your ACLs and business rules. No external data store to keep in sync.</p><div class="chips" style="margin-top:auto"><span class="chip c-grey">Scoped app</span><span class="chip c-grey">Your ACLs</span><span class="chip c-grey">Your business rules</span></div></div>
       <div class="card pcard"><b>Evidence on the record.</b><p class="p">Every step is written to the work notes journal with the source record behind each fact, so it shows in the activity stream and your audit history.</p><div class="codebox">work_notes · Vulnerability agent<br>cmdb_rel_ci: Payments API depends on lnx-pay-app-07<br>application service · support group = Linux Ops</div></div>
@@ -234,7 +235,7 @@
 <!-- FAQ -->
 <section class="sec sec-flush" data-reveal>
   <div class="wrap faq">
-    <div><p class="kick">FAQ</p><h2 class="h2">Questions teams <span class="em">ask first.</span></h2></div>
+    <div><p class="kick">FAQ</p><h2 class="h2">Questions teams ask first.</h2></div>
     <div>
 <details open><summary>Will it change things on its own?<span class="pl" aria-hidden="true">+</span></summary><p>No. Our agents run supervised: they stage the update and an approver signs off in ServiceNow before any record is written.</p></details>
 <details><summary>Do we have to replace anything?<span class="pl" aria-hidden="true">+</span></summary><p>No. It sits on top of the assignment rules, remediation target rules, flows and Service Graph Connectors you already have, and steps in only where they come up empty.</p></details>
@@ -276,6 +277,6 @@
   </div>
   <div class="wrap foot-legal">&copy; <span data-year>2026</span> Silmun · ServiceNow is a trademark of ServiceNow, Inc.</div>
 </footer>
-<script type="module" src="js/site.js?v=20261116a"></script>
+<script type="module" src="js/site.js?v=20261201a"></script>
   </body>
 </html>

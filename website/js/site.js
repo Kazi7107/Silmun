@@ -170,6 +170,22 @@ function initReveal() {
   els.forEach((el) => io.observe(el));
 }
 
+/* The secondary demo button ("Change group", "Edit draft") must not approve.
+   It holds the demo where it is and says what the real button would do. */
+function showAltNote(btn, text) {
+  const host = btn.closest('.prop, .node.ask') || btn.parentElement;
+  let note = $('.alt-note', host);
+  if (!note) {
+    note = document.createElement('p');
+    note.className = 'alt-note';
+    note.setAttribute('role', 'status');
+    host.appendChild(note);
+  }
+  note.hidden = false;
+  note.textContent = text;
+}
+function hideAltNote(root) { $$('.alt-note', root).forEach((n) => { n.hidden = true; }); }
+
 /* ---------- Hero record demo (Home, Catalog) ---------- */
 const SCENS = {
   sec: {
@@ -178,7 +194,7 @@ const SCENS = {
     steps: ['Walked cmdb_rel_ci: lnx-pay-app-07 → Payments API (application service)', 'Resolved the support group on the application service: Linux Ops', 'Confirmed Linux Ops is active, with members and a manager to approve'],
     sum: '3 steps · 18s · evidence written to work notes',
     ask: 'Set assignment group to Linux Ops?', why: 'The CI has no support group. The application service it runs is supported by Linux Ops. Remediation target is in 7 days.',
-    go: 'Approve', alt: 'Change group', after: 'Assignment group set to Linux Ops. The agent will verify closure against the next scan import.',
+    go: 'Approve', alt: 'Change group', altNote: 'Sample only. In your instance this opens the assignment group field so you can pick another group. Nothing is written until you approve.', after: 'Assignment group set to Linux Ops. The agent will verify closure against the next scan import.',
     f: [['Assignment group', '(empty)', 'Linux Ops'], ['Remediation target', 'Nov 14, 2026'], ['Risk rating', '1 · Critical'], ['State', 'Open', 'Under Investigation']],
   },
   cat: {
@@ -187,7 +203,7 @@ const SCENS = {
     steps: ['Parsed the description into 2 hardware options', 'Drafted 4 variables with types, help text and mandatory flags', 'Checked sc_cat_item in Hardware for an existing match'],
     sum: '3 steps · 12s · draft only, nothing written to sc_cat_item',
     ask: 'Create catalog item “New Hire Laptop” in Hardware?', why: '4 variables: 1 Select Box (2 choices), 1 mandatory Multi Line Text. No duplicate found.',
-    go: 'Build Item', alt: 'Edit draft', after: 'Catalog item created with its variables. The request is linked to it.',
+    go: 'Build Item', alt: 'Edit draft', altNote: 'Sample only. In your instance this opens the draft so you can change any variable before anything is built.', after: 'Catalog item created with its variables. The request is linked to it.',
     f: [['Catalog item', '(none)', 'New Hire Laptop'], ['Category', 'Hardware'], ['Requested for', 'J. Rivera'], ['State', 'Open', 'Closed Complete']],
   },
 };
@@ -244,18 +260,24 @@ function initHeroDemo() {
       });
     };
     const advance = () => {
+      if (st.hold) return;
       const t = st.tick + 1;
       if (t === 10 && !st.ap) { st.tick = t; st.ap = true; }
-      else if (t >= 16) { st.tick = 0; st.ap = false; st.i = (st.i + 1) % keys.length; }
+      else if (t >= 16) { st.tick = 0; st.ap = false; st.i = (st.i + 1) % keys.length; hideAltNote(root); }
       else st.tick = t;
       render();
     };
     const start = () => { if (!reduced && !timer) timer = setInterval(advance, 800); };
     const stop = () => { clearInterval(timer); timer = 0; };
     $$('[data-pick]', root).forEach((b) => b.addEventListener('click', () => {
-      st.i = Number(b.dataset.pick); st.tick = reduced ? 6 : 0; st.ap = false; render();
+      st.i = Number(b.dataset.pick); st.tick = reduced ? 6 : 0; st.ap = false; st.hold = false; hideAltNote(root); render();
+    }));
+    $$('[data-alt]', root).forEach((b) => b.addEventListener('click', () => {
+      st.hold = true;
+      showAltNote(b, SCENS[keys[st.i]].altNote);
     }));
     $$('[data-approve]', root).forEach((b) => b.addEventListener('click', () => {
+      st.hold = false; hideAltNote(root);
       st.ap = true; st.tick = Math.max(st.tick, 10); render();
       const live = el('live'); if (live) live.textContent = 'Approved. ' + SCENS[keys[st.i]].after;
     }));
@@ -337,19 +359,25 @@ function initTrace() {
       el('done').hidden = !ap;
     };
     const advance = () => {
+      if (st.hold) return;
       const t = st.tick + 1;
       if (t === 9 && !st.ap) { st.tick = t; st.ap = true; }
-      else if (t >= 15) { st.tick = 0; st.ap = false; }
+      else if (t >= 15) { st.tick = 0; st.ap = false; hideAltNote(root); }
       else st.tick = t;
       render();
     };
     const start = () => { if (!reduced && !timer) timer = setInterval(advance, 850); };
     const stop = () => { clearInterval(timer); timer = 0; };
+    $$('[data-alt]', root).forEach((b) => b.addEventListener('click', () => {
+      st.hold = true;
+      showAltNote(b, b.dataset.altNote);
+    }));
     $$('[data-approve]', root).forEach((b) => b.addEventListener('click', () => {
+      st.hold = false; hideAltNote(root);
       st.ap = true; st.tick = Math.max(st.tick, 9); render();
       el('live').textContent = 'Approved. Assignment group set to Linux Ops.';
     }));
-    el('replay').addEventListener('click', () => { st.tick = 0; st.ap = false; render(); stop(); start(); });
+    el('replay').addEventListener('click', () => { st.tick = 0; st.ap = false; st.hold = false; hideAltNote(root); render(); stop(); start(); });
     render();
     whileVisible(root, start, stop);
   });
@@ -378,7 +406,6 @@ function initGrid() {
       const u = data[i], n = String(i + 1).padStart(2, '0');
       btns.forEach((b, k) => { b.setAttribute('aria-pressed', String(k === i)); $('.more', b).textContent = k === i ? 'Showing below ↓' : 'See how it works →'; });
       d.innerHTML = `
-        <div class="vid fade"><div class="video" role="img" aria-label="Video placeholder: how the agent handles ${u.name}"><span class="play" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M3 2 L20 12 L3 22 Z" fill="#0E2A31"/></svg></span><span class="lab">[VIDEO] ${n} · ${u.name} · how it works</span></div></div>
         <div class="txt fade">
           <div class="chips"><span class="chip c-mint">Use case ${n}</span><span class="chip c-grey">${u.plan} plan</span></div>
           <h3 class="h3">${u.name}</h3><p>${u.long}</p>
