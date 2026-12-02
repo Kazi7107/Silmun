@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo');</script>
-    <link rel="stylesheet" href="css/site.css?v=20261202b">
+    <link rel="stylesheet" href="css/site.css?v=20261202c">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -143,7 +143,7 @@
       <p class="sub">Pick one to see how it works.</p>
     </div>
     <div class="ucp">
-      <div class="ucl" role="group" aria-label="Use cases"><button class="ucr" type="button" aria-pressed="true" aria-controls="uc-detail"><b>Empty assignment group</b><span class="d">No assignment rule matched. Resolves the assignment group from the CMDB.</span><span class="pl">Essential plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Split remediation task</b><span class="d">Sequences cross-team remediation tasks by CI dependency.</span><span class="pl">Enterprise plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr nov" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Suggest CI</b><span class="d">Catches VIs a lookup rule attached to the wrong CI.</span><span class="pl">Pro plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Remediate unclassed hardware</b><span class="d">Resolves CIs the IRE filed under Unclassed Hardware.</span><span class="pl">Essential plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Summarization</b><span class="d">Details coming soon.</span><span class="pl">Pro plan</span><span class="prog" aria-hidden="true"><i></i></span></button></div>
+      <div class="ucl" role="group" aria-label="Use cases"><button class="ucr" type="button" aria-pressed="true" aria-controls="uc-detail"><b>Empty assignment group</b><span class="d">No assignment rule matched. Resolves the assignment group from the CMDB.</span><span class="pl">Essential plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Split remediation task</b><span class="d">Sequences cross-team remediation tasks by CI dependency.</span><span class="pl">Enterprise plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr nov" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Suggest CI</b><span class="d">Catches VIs a lookup rule attached to the wrong CI.</span><span class="pl">Pro plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Remediate unclassed hardware</b><span class="d">Resolves CIs the IRE filed under Unclassed Hardware.</span><span class="pl">Essential plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Summarization</b><span class="d">Turns a vulnerability or remediation task into one readable summary.</span><span class="pl">Pro plan</span><span class="prog" aria-hidden="true"><i></i></span></button></div>
       <div class="ucs">
         <div class="mframe" data-mframe>
           <video muted playsinline preload="none" poster="media/empty-assignment-group.jpg" aria-label="Empty assignment group: silent screen recording"></video>
@@ -194,6 +194,7 @@
       <div class="row2" role="row"><div role="cell">Routes VIs with assignment rules</div><div role="cell">Resolves the assignment group from CI relationships when no rule matches, then requests approval</div></div>
       <div class="row2" role="row"><div role="cell">Splits a vulnerability into remediation tasks with task rules</div><div role="cell">Orders those tasks by CI dependency and proposes the linked change requests</div></div>
       <div class="row2" role="row"><div role="cell">Matches scanner assets to CIs with CI lookup rules</div><div role="cell">Suggests the right CI when a lookup rule matched the wrong one, and resolves Unclassed Hardware CIs the IRE created</div></div>
+      <div class="row2" role="row"><div role="cell">Stores the record fields and work notes</div><div role="cell">Summarizes a vulnerability or remediation task into one readable overview, on demand</div></div>
                 </div>
   </div>
 </section>
@@ -255,6 +256,6 @@
   </div>
   <div class="wrap foot-legal">&copy; <span data-year>2026</span> Silmun · ServiceNow is a trademark of ServiceNow, Inc.</div>
 </footer>
-<script type="module" src="js/site.js?v=20261202b"></script>
+<script type="module" src="js/site.js?v=20261202c"></script>
   </body>
 </html>
