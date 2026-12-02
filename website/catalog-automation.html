@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo');</script>
-    <link rel="stylesheet" href="css/site.css?v=20261202a">
+    <link rel="stylesheet" href="css/site.css?v=20261202b">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -159,7 +159,19 @@
       <h2 class="h2">Set up once, then just describe.</h2>
       <p class="sub">An admin sets it up once. After that, every catalog item starts as one sentence.</p>
     </div>
-    <!-- Open item: demo video. Add the recorded demo here (with its chapters) once it exists. -->
+    <div class="demo-block" data-chapters>
+      <div class="mframe" data-mframe>
+        <video src="media/catalog-builder.mp4" poster="media/catalog-builder.jpg" muted loop playsinline preload="none" aria-label="Catalog Builder demo: describe an item, review the variables, build the item. Silent screen recording."></video>
+        <button class="mf-big" type="button" aria-label="Play video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8Z" fill="currentColor"/></svg></button>
+        <button class="mf-ctl" type="button" aria-label="Pause video" aria-pressed="false" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8Z" fill="currentColor"/></svg></button>
+      </div>
+      <!-- Chapter start times (seconds) are placeholders: set the real values in data-t. -->
+      <div class="pillrow" role="group" aria-label="Demo chapters">
+        <button class="pbtn" type="button" data-t="0" aria-current="true">Describe the item</button>
+        <button class="pbtn" type="button" data-t="12">Review the variables</button>
+        <button class="pbtn" type="button" data-t="24">Build the item</button>
+      </div>
+    </div>
     <div class="af af-3">
       <div class="afc"><div class="top"><span class="n">1</span><span class="chip c-grey">Once</span></div><b>Install from the ServiceNow Store</b><span>An admin installs the scoped app from the Application Manager, like any Store app.</span></div>
       <div class="afc"><div class="top"><span class="n">2</span><span class="chip c-grey">Once</span></div><b>Add your OpenAI key</b><span>Paste it once in the app's settings. It's stored encrypted in your instance and never sent to the browser.</span></div>
@@ -231,6 +243,6 @@
   </div>
   <div class="wrap foot-legal">&copy; <span data-year>2026</span> Silmun · ServiceNow is a trademark of ServiceNow, Inc.</div>
 </footer>
-<script type="module" src="js/site.js?v=20261202a"></script>
+<script type="module" src="js/site.js?v=20261202b"></script>
   </body>
 </html>

@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo');</script>
-    <link rel="stylesheet" href="css/site.css?v=20261202a">
+    <link rel="stylesheet" href="css/site.css?v=20261202b">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -142,15 +142,24 @@
       <h2 class="h2">Five problems it's built for.</h2>
       <p class="sub">Pick one to see how it works.</p>
     </div>
-    <div class="ucg ucg-5"><button class="uc" type="button" aria-pressed="true" aria-controls="uc-detail"><span class="n">01</span><b>Empty assignment group</b><span class="d">No assignment rule matched. Resolves the assignment group from the CMDB.</span><span class="more">Showing below ↓</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">02</span><b>Split remediation task</b><span class="d">Sequences cross-team remediation tasks by CI dependency.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">03</span><b>Suggest CI</b><span class="d">Catches VIs a lookup rule attached to the wrong CI.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">04</span><b>Remediate unclassed hardware</b><span class="d">Resolves CIs the IRE filed under Unclassed Hardware.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">05</span><b>Summarization</b><span class="d">Details coming soon.</span><span class="more">See how it works →</span></button></div>
-    <div class="card detail" id="uc-detail" data-detail aria-live="polite">
-      <div class="txt">
-        <div class="chips"><span class="chip c-mint">Use case 01</span><span class="chip c-grey">Essential plan</span></div>
-        <h3 class="h3">Empty assignment group</h3>
-        <p>The VI came in from a scan import, no assignment rule matched, and the CI has no support group, so the item sits unassigned and the remediation target clock is already running. The agent walks the CMDB relationship path from the CI to the application service it supports and takes ownership from there.</p>
-        <div><div class="dstep"><span class="k">01</span><span>Walks cmdb_rel_ci from the CI to its application service</span></div><div class="dstep"><span class="k">02</span><span>Resolves the support group on the service (or its service offering)</span></div><div class="dstep"><span class="k">03</span><span>Checks the group is active and flags how much of the remediation target is left</span></div></div>
-        <div class="youok"><b>You approve:</b> the assignment group.</div>
-        <div class="recs"><span>Tables it touches</span><span class="chip c-grey">sn_vul_vulnerable_item</span><span class="chip c-grey">cmdb_ci</span><span class="chip c-grey">cmdb_rel_ci</span><span class="chip c-grey">sys_user_group</span></div>
+    <div class="ucp">
+      <div class="ucl" role="group" aria-label="Use cases"><button class="ucr" type="button" aria-pressed="true" aria-controls="uc-detail"><b>Empty assignment group</b><span class="d">No assignment rule matched. Resolves the assignment group from the CMDB.</span><span class="pl">Essential plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Split remediation task</b><span class="d">Sequences cross-team remediation tasks by CI dependency.</span><span class="pl">Enterprise plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr nov" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Suggest CI</b><span class="d">Catches VIs a lookup rule attached to the wrong CI.</span><span class="pl">Pro plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Remediate unclassed hardware</b><span class="d">Resolves CIs the IRE filed under Unclassed Hardware.</span><span class="pl">Essential plan</span><span class="prog" aria-hidden="true"><i></i></span></button><button class="ucr" type="button" aria-pressed="false" aria-controls="uc-detail"><b>Summarization</b><span class="d">Details coming soon.</span><span class="pl">Pro plan</span><span class="prog" aria-hidden="true"><i></i></span></button></div>
+      <div class="ucs">
+        <div class="mframe" data-mframe>
+          <video muted playsinline preload="none" poster="media/empty-assignment-group.jpg" aria-label="Empty assignment group: silent screen recording"></video>
+          <div class="mf-panel" hidden></div>
+          <button class="mf-big" type="button" aria-label="Play video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8Z" fill="currentColor"/></svg></button>
+          <button class="mf-ctl" type="button" aria-label="Pause video" aria-pressed="false" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8Z" fill="currentColor"/></svg></button>
+        </div>
+        <div class="ucd" id="uc-detail" data-detail aria-live="polite">
+          <div class="ucd-h"><h3 class="h3">Empty assignment group</h3><span class="chip c-grey">Essential plan</span></div>
+          <p>The VI came in from a scan import, no assignment rule matched, and the CI has no support group, so the item sits unassigned and the remediation target clock is already running. The agent walks the CMDB relationship path from the CI to the application service it supports and takes ownership from there.</p>
+          <div class="ucd-cols two">
+            <div><div class="dstep"><span class="k">01</span><span>Walks cmdb_rel_ci from the CI to its application service</span></div><div class="dstep"><span class="k">02</span><span>Resolves the support group on the service (or its service offering)</span></div><div class="dstep"><span class="k">03</span><span>Checks the group is active and flags how much of the remediation target is left</span></div></div>
+            <div class="ucd-side"><div class="youok"><b>You approve:</b> the assignment group.</div>
+            <div class="recs"><span>Tables it touches</span><span class="chip c-grey">sn_vul_vulnerable_item</span><span class="chip c-grey">cmdb_ci</span><span class="chip c-grey">cmdb_rel_ci</span><span class="chip c-grey">sys_user_group</span></div></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -246,6 +255,6 @@
   </div>
   <div class="wrap foot-legal">&copy; <span data-year>2026</span> Silmun · ServiceNow is a trademark of ServiceNow, Inc.</div>
 </footer>
-<script type="module" src="js/site.js?v=20261202a"></script>
+<script type="module" src="js/site.js?v=20261202b"></script>
   </body>
 </html>

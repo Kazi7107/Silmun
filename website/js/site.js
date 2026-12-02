@@ -381,38 +381,140 @@ function initTrace() {
   });
 }
 
-/* ---------- Use-case grid + detail (agent pages) ---------- */
+/* ---------- Use-case data (agent pages) ---------- */
 const GRIDS = {
   secops: [
-    { name: 'Empty assignment group', short: 'No assignment rule matched. Resolves the assignment group from the CMDB.', plan: 'Essential', long: 'The VI came in from a scan import, no assignment rule matched, and the CI has no support group, so the item sits unassigned and the remediation target clock is already running. The agent walks the CMDB relationship path from the CI to the application service it supports and takes ownership from there.', steps: ['Walks cmdb_rel_ci from the CI to its application service', 'Resolves the support group on the service (or its service offering)', 'Checks the group is active and flags how much of the remediation target is left'], approve: 'the assignment group.', recs: ['sn_vul_vulnerable_item', 'cmdb_ci', 'cmdb_rel_ci', 'sys_user_group'] },
-    { name: 'Split remediation task', short: 'Sequences cross-team remediation tasks by CI dependency.', plan: 'Enterprise', long: 'Your remediation task rules already split one vulnerability into a task per assignment group: database, app tier, load balancer. Nothing orders them, so the app team patches before the database is ready and both changes fail. The agent reads the CI relationships between the tasks and proposes the order and the linked change requests.', steps: ['Reads the remediation tasks your task rules created for the vulnerability', 'Maps upstream/downstream dependencies between their CIs in cmdb_rel_ci', 'Proposes the sequence and a linked change request per task'], approve: 'the sequence and the change requests before any are raised.', recs: ['sn_vul_remediation_task', 'cmdb_rel_ci', 'change_request'] },
-    { name: 'Suggest CI', short: 'Catches VIs a lookup rule attached to the wrong CI.', plan: 'Pro', long: 'A CI lookup rule matched the scanner’s discovered item on IP address, but that address was reassigned by DHCP. Now the VIs sit on the wrong CI and route to the wrong team. The agent compares the discovered item’s hostname, FQDN and MAC with the matched CI and finds the right one.', steps: ['Compares the discovered item’s hostname, FQDN and MAC with the matched CI', 'Finds the CI that actually matches, and when it was last discovered', 'Proposes re-pointing the discovered item, and flags the lookup rule order'], approve: 'the re-match before the VIs move.', recs: ['Discovered item', 'cmdb_ci', 'CI lookup rules'] },
-    { name: 'Remediate unclassed hardware', short: 'Resolves CIs the IRE filed under Unclassed Hardware.', plan: 'Essential', long: 'The scanner asset failed every CI lookup rule (host ID, FQDN, NetBIOS, IP), so the IRE created a new CI in the Unclassed Hardware class. It has no support group, so its VIs have no owner, and it is often a duplicate of a CI you already have. The agent finds the real CI, or works out what the device is.', steps: ['Searches for an existing CI by MAC address, serial number and hostname', 'If none, fingerprints OS, open ports and banners to a CI class', 'Proposes merging into the existing CI, or reclassifying with a support group'], approve: 're-pointing the VIs to the existing CI, or the reclassification and support group.', recs: ['cmdb_ci_unclassed_hardware', 'Discovered item', 'cmdb_ci'] },
-    { name: 'Summarization', short: 'Details coming soon.', plan: 'Pro', long: 'Full description coming soon.', steps: [], approve: '', recs: [] },
+    { name: 'Empty assignment group', video: 'media/empty-assignment-group.mp4', short: 'No assignment rule matched. Resolves the assignment group from the CMDB.', plan: 'Essential', long: 'The VI came in from a scan import, no assignment rule matched, and the CI has no support group, so the item sits unassigned and the remediation target clock is already running. The agent walks the CMDB relationship path from the CI to the application service it supports and takes ownership from there.', steps: ['Walks cmdb_rel_ci from the CI to its application service', 'Resolves the support group on the service (or its service offering)', 'Checks the group is active and flags how much of the remediation target is left'], approve: 'the assignment group.', recs: ['sn_vul_vulnerable_item', 'cmdb_ci', 'cmdb_rel_ci', 'sys_user_group'] },
+    { name: 'Split remediation task', video: 'media/split-remediation-task.mp4', short: 'Sequences cross-team remediation tasks by CI dependency.', plan: 'Enterprise', long: 'Your remediation task rules already split one vulnerability into a task per assignment group: database, app tier, load balancer. Nothing orders them, so the app team patches before the database is ready and both changes fail. The agent reads the CI relationships between the tasks and proposes the order and the linked change requests.', steps: ['Reads the remediation tasks your task rules created for the vulnerability', 'Maps upstream/downstream dependencies between their CIs in cmdb_rel_ci', 'Proposes the sequence and a linked change request per task'], approve: 'the sequence and the change requests before any are raised.', recs: ['sn_vul_remediation_task', 'cmdb_rel_ci', 'change_request'] },
+    { name: 'Suggest CI', video: '', short: 'Catches VIs a lookup rule attached to the wrong CI.', plan: 'Pro', long: 'A CI lookup rule matched the scanner’s discovered item on IP address, but that address was reassigned by DHCP. Now the VIs sit on the wrong CI and route to the wrong team. The agent compares the discovered item’s hostname, FQDN and MAC with the matched CI and finds the right one.', steps: ['Compares the discovered item’s hostname, FQDN and MAC with the matched CI', 'Finds the CI that actually matches, and when it was last discovered', 'Proposes re-pointing the discovered item, and flags the lookup rule order'], approve: 'the re-match before the VIs move.', recs: ['Discovered item', 'cmdb_ci', 'CI lookup rules'] },
+    { name: 'Remediate unclassed hardware', video: 'media/remediate-unclassed-hardware.mp4', short: 'Resolves CIs the IRE filed under Unclassed Hardware.', plan: 'Essential', long: 'The scanner asset failed every CI lookup rule (host ID, FQDN, NetBIOS, IP), so the IRE created a new CI in the Unclassed Hardware class. It has no support group, so its VIs have no owner, and it is often a duplicate of a CI you already have. The agent finds the real CI, or works out what the device is.', steps: ['Searches for an existing CI by MAC address, serial number and hostname', 'If none, fingerprints OS, open ports and banners to a CI class', 'Proposes merging into the existing CI, or reclassifying with a support group'], approve: 're-pointing the VIs to the existing CI, or the reclassification and support group.', recs: ['cmdb_ci_unclassed_hardware', 'Discovered item', 'cmdb_ci'] },
+    { name: 'Summarization', video: 'media/summarization.mp4', short: 'Details coming soon.', plan: 'Pro', long: 'Full description coming soon.', steps: [], approve: '', recs: [] },
   ],
 };
 
+/* Muted demo video inside a .mframe. Plays while in view, pauses out of view, and never
+   autoplays when motion is paused (site toggle) or reduced. The pause/play buttons are the
+   user's override. Returns { el, setSource, seek }. */
+function mediaFrame(frame, { onEnd, onTick } = {}) {
+  const v = $('video', frame), ctl = $('.mf-ctl', frame), big = $('.mf-big', frame);
+  const st = { inView: false, user: null, failed: false, hasSrc: !!v.getAttribute('src'), raf: 0 };
+  const blocked = () => st.user === 'pause' || (st.user !== 'play' && (reduced || motion.paused || st.failed));
+  const tick = () => { onTick?.(v.currentTime, v.duration); if (!v.paused && !v.ended) st.raf = requestAnimationFrame(tick); };
+  const render = () => {
+    const b = blocked(), live = st.hasSrc && !frame.classList.contains('is-error');
+    if (ctl) { ctl.hidden = !live; ctl.setAttribute('aria-pressed', String(b)); ctl.setAttribute('aria-label', b ? 'Play video' : 'Pause video'); }
+    if (big) big.hidden = !(live && b);
+  };
+  const sync = () => {
+    render();
+    if (!st.hasSrc) return;
+    if (st.inView && !document.hidden && !blocked()) {
+      const p = v.play();
+      if (p && p.catch) p.catch((e) => { if (e && e.name === 'NotAllowedError') { st.failed = true; render(); } });
+    } else v.pause();
+  };
+  const toggle = () => { st.user = blocked() ? 'play' : 'pause'; st.failed = false; sync(); };
+  ctl?.addEventListener('click', toggle);
+  big?.addEventListener('click', toggle);
+  v.addEventListener('playing', () => { cancelAnimationFrame(st.raf); tick(); });
+  v.addEventListener('pause', () => cancelAnimationFrame(st.raf));
+  v.addEventListener('timeupdate', () => onTick?.(v.currentTime, v.duration));
+  v.addEventListener('seeked', () => onTick?.(v.currentTime, v.duration));
+  v.addEventListener('ended', () => { onTick?.(v.duration, v.duration); onEnd?.(); });
+  v.addEventListener('error', () => { if (st.hasSrc) { frame.classList.add('is-error'); render(); } });
+  motion.subs.push(() => { st.user = null; st.failed = false; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { st.inView = e.isIntersecting; sync(); }), { threshold: 0.35 }).observe(frame);
+  else st.inView = true;
+  render();
+  return {
+    el: v,
+    // src null = nothing to play (a static panel is showing). Only the active clip is ever loaded.
+    setSource(src, poster) {
+      st.user = null; st.failed = false; st.hasSrc = !!src;
+      frame.classList.toggle('is-error', false);
+      v.pause();
+      if (src) { v.poster = poster || ''; v.src = src; v.load(); }
+      else { v.removeAttribute('src'); v.removeAttribute('poster'); v.load(); }
+      v.hidden = !src;
+      sync();
+    },
+    seek(t) {
+      st.user = 'play'; st.failed = false;
+      const go = () => { v.currentTime = t; };
+      if (v.readyState > 0) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+      sync();
+    },
+  };
+}
+
+const posterOf = (src) => src.replace(/\.mp4$/, '.jpg');
+
+/* ---------- Use-case player (agent pages) ---------- */
 function initGrid() {
   $$('[data-uc-grid]').forEach((root) => {
     const data = GRIDS[root.dataset.ucGrid];
-    const btns = $$('.uc', root);
+    const rows = $$('.ucr', root);
     const d = $('[data-detail]', root);
-    const pick = (i) => {
-      const u = data[i], n = String(i + 1).padStart(2, '0');
-      btns.forEach((b, k) => { b.setAttribute('aria-pressed', String(k === i)); $('.more', b).textContent = k === i ? 'Showing below ↓' : 'See how it works →'; });
+    const frame = $('[data-mframe]', root);
+    const panel = $('.mf-panel', frame);
+    let cur = 0, pinned = false;
+    // Auto-advance goes to the next use case that has a video (wrapping); the no-video one is skipped.
+    const next = () => { for (let k = 1; k <= data.length; k++) { const j = (cur + k) % data.length; if (data[j].video) return j; } return cur; };
+    const prog = (t, dur) => { const r = rows[cur] && $('.prog i', rows[cur]); if (r) r.style.setProperty('--p', dur > 0 ? String(Math.min(1, t / dur)) : '0'); };
+    const trace = (u) => `<div class="trace" role="img" aria-label="${u.name}: ${u.steps.join('. ')}">${u.steps.map((s, k) => `${k ? `<span class="wire" aria-hidden="true" style="--i:${k}"></span>` : ''}<div class="node${k === u.steps.length - 1 ? ' hit' : ''}" style="--i:${k}"><span class="ic">${['MAP', 'FIND', 'FIX'][k] || ''}</span><span class="kv"><span>${s}</span></span></div>`).join('')}</div><p class="mf-note">Recording coming soon</p>`;
+    const player = mediaFrame(frame, { onTick: (t, dur) => prog(t, dur), onEnd: () => { if (!pinned) pick(next(), false); } });
+    function pick(i, byUser) {
+      cur = i;
+      if (byUser) pinned = true;
+      const u = data[i];
+      rows.forEach((b, k) => { b.setAttribute('aria-pressed', String(k === i)); $('.prog i', b).style.setProperty('--p', '0'); });
+      const row = rows[i], strip = row.parentElement;
+      if (strip.scrollWidth > strip.clientWidth && innerWidth < 1000) strip.scrollTo({ left: row.offsetLeft - (strip.clientWidth - row.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+      const hasSide = u.approve || u.recs.length;
       d.innerHTML = `
-        <div class="txt fade">
-          <div class="chips"><span class="chip c-mint">Use case ${n}</span><span class="chip c-grey">${u.plan} plan</span></div>
-          <h3 class="h3">${u.name}</h3><p>${u.long}</p>
+        <div class="ucd-h fade"><h3 class="h3">${u.name}</h3><span class="chip c-grey">${u.plan} plan</span></div>
+        <p class="fade">${u.long}</p>
+        ${u.steps.length || hasSide ? `<div class="ucd-cols fade${u.steps.length && hasSide ? ' two' : ''}">
           ${u.steps.length ? `<div>${u.steps.map((s, k) => `<div class="dstep"><span class="k">0${k + 1}</span><span>${s}</span></div>`).join('')}</div>` : ''}
-          ${u.approve ? `<div class="youok"><b>You approve:</b> ${u.approve}</div>` : ''}
-          ${u.recs.length ? `<div class="recs"><span>Tables it touches</span>${u.recs.map((r) => `<span class="chip c-grey">${r}</span>`).join('')}</div>` : ''}
-        </div>`;
+          ${hasSide ? `<div class="ucd-side">
+            ${u.approve ? `<div class="youok"><b>You approve:</b> ${u.approve}</div>` : ''}
+            ${u.recs.length ? `<div class="recs"><span>Tables it touches</span>${u.recs.map((r) => `<span class="chip c-grey">${r}</span>`).join('')}</div>` : ''}
+          </div>` : ''}
+        </div>` : ''}`;
+      player.el.setAttribute('aria-label', `${u.name}: silent screen recording`);
+      if (u.video) { panel.hidden = true; panel.innerHTML = ''; player.el.loop = pinned; player.setSource(u.video, posterOf(u.video)); }
+      else { panel.hidden = false; panel.innerHTML = trace(u); player.setSource(null); }
+    }
+    rows.forEach((b, i) => {
+      b.classList.toggle('nov', !data[i].video);
+      b.addEventListener('click', () => pick(i, true));
+      b.addEventListener('keydown', (e) => {
+        const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: rows.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        rows[(to + rows.length) % rows.length].focus();
+      });
+    });
+    // The static HTML already shows the first use case: attach its clip lazily without re-rendering.
+    player.el.loop = false;
+    player.setSource(data[0].video, posterOf(data[0].video));
+  });
+}
+
+/* ---------- Demo video with chapters (catalog page) ---------- */
+function initChapters() {
+  $$('[data-chapters]').forEach((root) => {
+    const frame = $('[data-mframe]', root);
+    const chaps = $$('.pbtn[data-t]', root);
+    // Chapter start times are read from data-t on each button (seconds).
+    const mark = (t) => {
+      let a = 0;
+      chaps.forEach((b, k) => { if (t + 0.25 >= (Number(b.dataset.t) || 0)) a = k; });
+      chaps.forEach((b, k) => { if (k === a) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     };
-    btns.forEach((b, i) => b.addEventListener('click', () => {
-      pick(i);
-      if (innerWidth < 1000) d.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-    }));
+    const player = mediaFrame(frame, { onTick: (t) => mark(t) });
+    chaps.forEach((b) => b.addEventListener('click', () => { const t = Number(b.dataset.t) || 0; player.seek(t); mark(t); }));
   });
 }
 
@@ -464,5 +566,6 @@ initHeroDemo();
 initTabs();
 initTrace();
 initGrid();
+initChapters();
 initForms();
 initEvents();
