@@ -400,8 +400,47 @@ function mediaFrame(frame, { onEnd, onTick } = {}) {
   const st = { inView: false, user: null, failed: false, hasSrc: !!v.getAttribute('src'), raf: 0 };
   const blocked = () => st.user === 'pause' || (st.user !== 'play' && (reduced || motion.paused || st.failed));
   const tick = () => { onTick?.(v.currentTime, v.duration); if (!v.paused && !v.ended) st.raf = requestAnimationFrame(tick); };
+  // Fullscreen button (created here so both pages share one markup). Element fullscreen keeps our controls
+  // visible; iOS Safari only supports video fullscreen, so fall back to that.
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const canFs = !!(frame.requestFullscreen || frame.webkitRequestFullscreen || v.webkitEnterFullscreen);
+  const FS_IN = '<svg class="i-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const FS_OUT = '<svg class="i-collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v4a1 1 0 0 1-1 1H4M20 9h-4a1 1 0 0 1-1-1V4M15 20v-4a1 1 0 0 1 1-1h4M4 15h4a1 1 0 0 1 1 1v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let fs = null;
+  if (canFs) {
+    fs = document.createElement('button');
+    fs.type = 'button'; fs.className = 'mf-ctl mf-fs'; fs.hidden = true;
+    fs.setAttribute('aria-pressed', 'false'); fs.setAttribute('aria-label', 'Enter full screen');
+    fs.innerHTML = FS_IN + FS_OUT;
+    frame.appendChild(fs);
+  }
+  const isFs = () => fsEl() === frame || !!v.webkitDisplayingFullscreen;
+  const toggleFs = () => {
+    if (isFs()) {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (fsEl() && ex) { const r = ex.call(document); if (r && r.catch) r.catch(() => {}); }
+      else if (v.webkitExitFullscreen) v.webkitExitFullscreen();
+      return;
+    }
+    const rq = frame.requestFullscreen || frame.webkitRequestFullscreen;
+    if (rq) { const r = rq.call(frame); if (r && r.catch) r.catch(() => { if (v.webkitEnterFullscreen) try { v.webkitEnterFullscreen(); } catch (e) {} }); }
+    else if (v.webkitEnterFullscreen) try { v.webkitEnterFullscreen(); } catch (e) {}
+  };
+  const renderFs = () => {
+    if (!fs) return;
+    const on = isFs();
+    fs.setAttribute('aria-pressed', String(on));
+    fs.setAttribute('aria-label', on ? 'Exit full screen' : 'Enter full screen');
+    frame.classList.toggle('is-fs', fsEl() === frame);
+  };
+  fs?.addEventListener('click', toggleFs);
+  v.addEventListener('dblclick', toggleFs);
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach((n) => document.addEventListener(n, renderFs));
+  v.addEventListener('webkitbeginfullscreen', renderFs);
+  v.addEventListener('webkitendfullscreen', renderFs);
   const render = () => {
     const b = blocked(), live = st.hasSrc && !frame.classList.contains('is-error');
+    if (fs) fs.hidden = !live;
     if (ctl) { ctl.hidden = !live; ctl.setAttribute('aria-pressed', String(b)); ctl.setAttribute('aria-label', b ? 'Play video' : 'Pause video'); }
     if (big) big.hidden = !(live && b);
   };
