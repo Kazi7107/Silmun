@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Vulnerability Remediation agent for ServiceNow Vulnerability Response · Silmun</title>
-    <meta name="description" content="An AI agent for ServiceNow Vulnerability Response, built on AI Agent Studio. It resolves assignment groups through the CMDB, unblocks stalled remediation tasks, drafts exception requests and verifies closure against the latest scanner detection. Supervised: every write goes through your approvals.">
+    <meta name="description" content="An AI agent for ServiceNow Vulnerability Response, built on AI Agent Studio. It resolves empty assignment groups through the CMDB, sequences remediation tasks split across teams, suggests the right CI and cleans up Unclassed Hardware. Supervised: every write goes through your approvals.">
     <link rel="canonical" href="https://silmun.com/security-operations/vulnerability-remediation/">
     
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Silmun">
     <meta property="og:title" content="Vulnerability Remediation agent for ServiceNow Vulnerability Response · Silmun">
-    <meta property="og:description" content="An AI agent for ServiceNow Vulnerability Response, built on AI Agent Studio. It resolves assignment groups through the CMDB, unblocks stalled remediation tasks, drafts exception requests and verifies closure against the latest scanner detection. Supervised: every write goes through your approvals.">
+    <meta property="og:description" content="An AI agent for ServiceNow Vulnerability Response, built on AI Agent Studio. It resolves empty assignment groups through the CMDB, sequences remediation tasks split across teams, suggests the right CI and cleans up Unclassed Hardware. Supervised: every write goes through your approvals.">
     <meta property="og:url" content="https://silmun.com/security-operations/vulnerability-remediation/">
     <meta property="og:image" content="https://silmun.com/og.png">
     <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo');</script>
-    <link rel="stylesheet" href="css/site.css?v=20261201b">
+    <link rel="stylesheet" href="css/site.css?v=20261202a">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -81,8 +81,8 @@
   <div class="wrap center" style="gap:22px">
     <span class="eyebrow"><span class="dot live"></span>Security Operations · Vulnerability Response</span>
     <h1 class="h1 h1-md">Get stuck vulnerability fixes <span class="em">moving again.</span></h1>
-    <p class="lede" style="max-width:36em">Vulnerability Response already ingests detections, applies assignment rules and sets remediation targets. This agent handles the vulnerable items those rules can't move: no assignment group, a failed change, a CI the scanner and CMDB disagree on. It works out the next step, and an approver signs off.</p>
-    <div class="actions"><a class="pill pill-dark" href="#demo" data-event="Demo click" data-event-agent="secops">Book a demo</a><a class="pill pill-line" href="#usecases">See the 8 use cases</a></div>
+    <p class="lede" style="max-width:36em">Vulnerability Response already ingests detections, applies assignment rules and sets remediation targets. This agent handles the vulnerable items those rules can't move: no assignment group, a fix split across teams, a CI the scanner and CMDB disagree on. It works out the next step, and an approver signs off.</p>
+    <div class="actions"><a class="pill pill-dark" href="#demo" data-event="Demo click" data-event-agent="secops">Book a demo</a><a class="pill pill-line" href="#usecases">See the 5 use cases</a></div>
     <span class="note">From $39 / month · Requires Vulnerability Response and Now Assist</span>
   </div>
   <div class="wrap" style="margin-top:clamp(40px,5vw,64px)">
@@ -109,7 +109,7 @@
             <b style="font-size:15px">Set assignment group to Linux Ops?</b>
             <span style="font-size:13.5px;color:var(--muted)">The CI has no support group. The application service it runs is supported by Linux Ops. Remediation target is in 7 days. Confidence: high.</span>
             <div class="actions" style="gap:8px" data-t="btns"><button class="abtn abtn-go ring" type="button" data-approve>Approve</button><button class="abtn abtn-alt" type="button" data-alt data-alt-note="Sample only. In your instance this opens the assignment group field so you can pick another group. Nothing is written until you approve.">Change group</button></div>
-            <span style="font-size:14px" data-t="done" hidden><b style="color:var(--green)">Approved.</b> Assignment group set and journaled. It verifies closure against the next scan import.</span>
+            <span style="font-size:14px" data-t="done" hidden><b style="color:var(--green)">Approved.</b> Assignment group set. Journaled on the VI.</span>
           </div>
           <button class="abtn abtn-alt" type="button" data-t="replay" style="align-self:flex-start;font-size:13px">Replay</button>
           <p class="sr-only" aria-live="polite" data-t="live"></p>
@@ -123,13 +123,13 @@
 <section class="sec" data-reveal>
   <div class="wrap">
     <div class="split">
-      <div><p class="kick">What it does</p><h2 class="h2">Investigate. Coordinate. Verify.</h2></div>
+      <div><p class="kick">What it does</p><h2 class="h2">Investigate. Coordinate. Match.</h2></div>
       <p>Three jobs your VR analysts and remediation owners do by hand today, done on the vulnerable item and remediation task, and journaled as work notes.</p>
     </div>
     <div class="cards">
       <div class="card pcard"><span class="tag-n">01 · Investigate</span><b>Resolves ownership.</b><p class="p">Walks CI relationships in the CMDB, from host to application service to support group, when your assignment rules come up empty. Works best on a CSDM-aligned CMDB.</p></div>
-      <div class="card pcard"><span class="tag-n">02 · Coordinate</span><b>Explains the blocker.</b><p class="p">Reads linked change requests, close codes, change freezes and remediation task history, and names what is actually holding the fix up.</p></div>
-      <div class="card pcard"><span class="tag-n">03 · Verify</span><b>Verifies closure.</b><p class="p">Checks the latest scanner detection against the fixed version before a VI moves to Closed, and attaches the evidence.</p></div>
+      <div class="card pcard"><span class="tag-n">02 · Coordinate</span><b>Splits the work.</b><p class="p">Orders the remediation tasks your task rules create by CI dependency, so teams patch in the right sequence, and proposes the linked change requests.</p></div>
+      <div class="card pcard"><span class="tag-n">03 · Match</span><b>Fixes the CI match.</b><p class="p">Suggests the right CI when a lookup rule matched the wrong one, and resolves CIs the IRE filed under Unclassed Hardware.</p></div>
     </div>
   </div>
 </section>
@@ -139,14 +139,14 @@
   <div class="wrap" data-uc-grid="secops">
     <div class="center">
       <p class="kick">Use cases</p>
-      <h2 class="h2">Eight problems it's built for. All eight are live.</h2>
+      <h2 class="h2">Five problems it's built for.</h2>
       <p class="sub">Pick one to see how it works.</p>
     </div>
-    <div class="ucg"><button class="uc" type="button" aria-pressed="true" aria-controls="uc-detail"><span class="n">01</span><b>No owner</b><span class="d">No assignment rule matched. Resolves the assignment group from the CMDB.</span><span class="more">Showing below ↓</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">02</span><b>Many teams</b><span class="d">Sequences cross-team remediation tasks by CI dependency.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">03</span><b>Patch blocked</b><span class="d">Finds a vendor mitigation when the change can’t go in.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">04</span><b>No patch yet</b><span class="d">Builds the exception request with the evidence attached.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">05</span><b>Wrong CI match</b><span class="d">Catches VIs a lookup rule attached to the wrong CI.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">06</span><b>Stalled task</b><span class="d">Finds why a remediation task breached its target.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">07</span><b>Patched, still open</b><span class="d">Finds why a Resolved fix is still detected.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">08</span><b>Unclassed hardware</b><span class="d">Resolves CIs the IRE filed under Unclassed Hardware.</span><span class="more">See how it works →</span></button></div>
+    <div class="ucg ucg-5"><button class="uc" type="button" aria-pressed="true" aria-controls="uc-detail"><span class="n">01</span><b>Empty assignment group</b><span class="d">No assignment rule matched. Resolves the assignment group from the CMDB.</span><span class="more">Showing below ↓</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">02</span><b>Split remediation task</b><span class="d">Sequences cross-team remediation tasks by CI dependency.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">03</span><b>Suggest CI</b><span class="d">Catches VIs a lookup rule attached to the wrong CI.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">04</span><b>Remediate unclassed hardware</b><span class="d">Resolves CIs the IRE filed under Unclassed Hardware.</span><span class="more">See how it works →</span></button><button class="uc" type="button" aria-pressed="false" aria-controls="uc-detail"><span class="n">05</span><b>Summarization</b><span class="d">Details coming soon.</span><span class="more">See how it works →</span></button></div>
     <div class="card detail" id="uc-detail" data-detail aria-live="polite">
       <div class="txt">
         <div class="chips"><span class="chip c-mint">Use case 01</span><span class="chip c-grey">Essential plan</span></div>
-        <h3 class="h3">No owner</h3>
+        <h3 class="h3">Empty assignment group</h3>
         <p>The VI came in from a scan import, no assignment rule matched, and the CI has no support group, so the item sits unassigned and the remediation target clock is already running. The agent walks the CMDB relationship path from the CI to the application service it supports and takes ownership from there.</p>
         <div><div class="dstep"><span class="k">01</span><span>Walks cmdb_rel_ci from the CI to its application service</span></div><div class="dstep"><span class="k">02</span><span>Resolves the support group on the service (or its service offering)</span></div><div class="dstep"><span class="k">03</span><span>Checks the group is active and flags how much of the remediation target is left</span></div></div>
         <div class="youok"><b>You approve:</b> the assignment group.</div>
@@ -165,10 +165,10 @@
       <p class="sub">Example: a VI with no assignment group. The same VI states, approval records and work notes you already use. Sample data.</p>
     </div>
     <div class="af">
-      <div class="afc"><div class="top"><span class="n">1</span><span class="chip c-grey">Open</span></div><b>Picks up the VI</b><span>Queries for VIs that are unassigned, past their remediation target or stuck in a state.</span><div class="kvs"><div class="kv"><span>Assignment group</span><span class="nil">(empty)</span></div><div class="kv"><span>Remediation target</span><span>Nov 14, 2026</span></div></div></div>
-      <div class="afc"><div class="top"><span class="n">2</span><span class="chip c-mint">Under Investigation</span></div><b>Investigates</b><span>Reads CI relationships, scanner detections, linked change requests and remediation tasks.</span><div class="kvs"><div class="kv"><span>Work note</span><span>3 findings</span></div><div class="kv"><span>Confidence</span><span>High</span></div></div></div>
+      <div class="afc"><div class="top"><span class="n">1</span><span class="chip c-grey">Open</span></div><b>Picks up the VI</b><span>Queries for VIs that are unassigned, split across teams or matched to the wrong CI.</span><div class="kvs"><div class="kv"><span>Assignment group</span><span class="nil">(empty)</span></div><div class="kv"><span>Remediation target</span><span>Nov 14, 2026</span></div></div></div>
+      <div class="afc"><div class="top"><span class="n">2</span><span class="chip c-mint">Under Investigation</span></div><b>Investigates</b><span>Reads CI relationships, linked change requests and remediation tasks.</span><div class="kvs"><div class="kv"><span>Work note</span><span>3 findings</span></div><div class="kv"><span>Confidence</span><span>High</span></div></div></div>
       <div class="afc"><div class="top"><span class="n">3</span><span class="chip c-amber">Approval requested</span></div><b>Requests approval</b><span>Stages the assignment group, with its reasoning, and raises an approval record.</span><div class="kvs"><div class="kv"><span>Approver</span><span>Linux Ops manager</span></div><div class="kv"><span>sysapproval_approver</span><span>Requested</span></div></div></div>
-      <div class="afc dk"><div class="top"><span class="n">4</span><span class="chip c-night">Awaiting Implementation</span></div><b>Follows through</b><span>Writes the VI, then verifies the fix against the next scan import before it closes.</span><div class="kvs"><div class="kv"><span>Assignment group</span><span>Linux Ops</span></div><div class="kv"><span>Remediation target</span><span>Nov 14, 2026</span></div></div></div>
+      <div class="afc dk"><div class="top"><span class="n">4</span><span class="chip c-night">Awaiting Implementation</span></div><b>Follows through</b><span>Writes the VI and journals the reasoning as a work note.</span><div class="kvs"><div class="kv"><span>Assignment group</span><span>Linux Ops</span></div><div class="kv"><span>Remediation target</span><span>Nov 14, 2026</span></div></div></div>
     </div>
   </div>
 </section>
@@ -178,16 +178,14 @@
   <div class="wrap">
     <div class="split">
       <div><p class="kick">Why us</p><h2 class="h2">ServiceNow tracks the work. We unstick it.</h2></div>
-      <p>Nothing to replace. The agent picks up where your assignment rules, target rules and overdue notifications stop.</p>
+      <p>Nothing to replace. The agent picks up where your assignment rules, task rules and CI lookup rules stop.</p>
     </div>
     <div class="card cmp" role="table" aria-label="What ServiceNow already does, and what Silmun adds">
       <div class="row2 hd" role="row"><div role="columnheader">ServiceNow already</div><div role="columnheader">Silmun adds</div></div>
       <div class="row2" role="row"><div role="cell">Routes VIs with assignment rules</div><div role="cell">Resolves the assignment group from CI relationships when no rule matches, then requests approval</div></div>
-      <div class="row2" role="row"><div role="cell">Sets remediation targets and sends overdue notifications</div><div role="cell">Explains why a remediation task breached its target and proposes the next step</div></div>
-      <div class="row2" role="row"><div role="cell">Matches scanner assets to CIs with CI lookup rules</div><div role="cell">Catches discovered items matched to the wrong CI, and resolves Unclassed Hardware CIs the IRE created</div></div>
-      <div class="row2" role="row"><div role="cell">Runs exception and change approval workflows</div><div role="cell">Assembles exposure, exploitability and compensating-control evidence for approvers</div></div>
-      <div class="row2" role="row"><div role="cell">Closes VIs as Fixed when a scan stops detecting them</div><div role="cell">Works out why a Resolved fix is still detected: stale scan, unauthenticated scan or pending reboot</div></div>
-    </div>
+      <div class="row2" role="row"><div role="cell">Splits a vulnerability into remediation tasks with task rules</div><div role="cell">Orders those tasks by CI dependency and proposes the linked change requests</div></div>
+      <div class="row2" role="row"><div role="cell">Matches scanner assets to CIs with CI lookup rules</div><div role="cell">Suggests the right CI when a lookup rule matched the wrong one, and resolves Unclassed Hardware CIs the IRE created</div></div>
+                </div>
   </div>
 </section>
 
@@ -199,7 +197,7 @@
       <h2 class="h2">Pay for the problems you have.</h2>
       <p class="sub">Every plan needs Vulnerability Response and a Now Assist entitlement.</p>
     </div>
-    <div class="plans"><div class="plan"><span class="nm"><b>Essential</b></span><span class="for">Ownership and closure verification</span><span class="amt">$39<small> / month</small></span><ul><li><span class="mono">01</span>No owner</li><li><span class="mono">07</span>Patched, still open</li><li><span class="mono">08</span>Unclassed hardware</li><li><span class="mono">··</span>Email support, 1 business day</li></ul><a class="pill pill-line" href="#demo" data-event="Plan click" data-event-agent="secops" data-event-plan="Essential">Start with Essential &#8594;</a></div><div class="plan hot"><span class="nm"><b>Pro</b></span><span class="for">Unblock stalled remediation</span><span class="amt">$99<small> / month</small></span><ul><li class="inc">Everything in Essential, plus</li><li><span class="mono">03</span>Patch blocked</li><li><span class="mono">05</span>Wrong CI match</li><li><span class="mono">06</span>Stalled task</li></ul><a class="pill pill-white" href="#demo" data-event="Plan click" data-event-agent="secops" data-event-plan="Pro">Start with Pro &#8594;</a></div><div class="plan"><span class="nm"><b>Enterprise</b></span><span class="for">Cross-team remediation and exceptions</span><span class="amt">$499<small> / month</small></span><ul><li class="inc">Everything in Pro, plus</li><li><span class="mono">02</span>Many teams</li><li><span class="mono">04</span>No patch yet</li><li><span class="mono">··</span>Guided onboarding session</li><li><span class="mono">··</span>Priority support</li></ul><a class="pill pill-line" href="index.html#contact">Talk to us &#8594;</a></div></div>
+    <div class="plans"><div class="plan"><span class="nm"><b>Essential</b></span><span class="for">Ownership and CI cleanup</span><span class="amt">$39<small> / month</small></span><ul><li><span class="mono">01</span>Empty assignment group</li><li><span class="mono">04</span>Remediate unclassed hardware</li><li><span class="mono">··</span>Email support, 1 business day</li></ul><a class="pill pill-line" href="#demo" data-event="Plan click" data-event-agent="secops" data-event-plan="Essential">Start with Essential &#8594;</a></div><div class="plan hot"><span class="nm"><b>Pro</b></span><span class="for">Better CI matches and summaries</span><span class="amt">$99<small> / month</small></span><ul><li class="inc">Everything in Essential, plus</li><li><span class="mono">03</span>Suggest CI</li><li><span class="mono">05</span>Summarization</li></ul><a class="pill pill-white" href="#demo" data-event="Plan click" data-event-agent="secops" data-event-plan="Pro">Start with Pro &#8594;</a></div><div class="plan"><span class="nm"><b>Enterprise</b></span><span class="for">Cross-team remediation</span><span class="amt">$499<small> / month</small></span><ul><li class="inc">Everything in Pro, plus</li><li><span class="mono">02</span>Split remediation task</li><li><span class="mono">··</span>Guided onboarding session</li><li><span class="mono">··</span>Priority support</li></ul><a class="pill pill-line" href="index.html#contact">Talk to us &#8594;</a></div></div>
     <div class="center"><p class="note" style="margin:20px 0 0">Data on every plan: Vulnerability Remediation runs in AI Agent Studio inside your instance, on ServiceNow's own LLMs under your Now Assist entitlement. <a href="security.html">See what data goes where</a>.</p></div>
   </div>
 </section>
@@ -209,7 +207,7 @@
   <div class="wrap faq">
     <div><p class="kick">FAQ</p><h2 class="h2">Before you install it.</h2></div>
     <div>
-<details open><summary>Will it change things on its own?<span class="pl" aria-hidden="true">+</span></summary><p>No. It runs supervised: it stages the update and raises an approval, and nothing is written until an approver signs off. Exception requests are never auto-approved.</p></details>
+<details open><summary>Will it change things on its own?<span class="pl" aria-hidden="true">+</span></summary><p>No. It runs supervised: it stages the update and raises an approval, and nothing is written until an approver signs off.</p></details>
 <details><summary>Do we have to replace anything?<span class="pl" aria-hidden="true">+</span></summary><p>No. It works alongside your existing assignment rules, remediation target rules, remediation task rules and scanner integrations.</p></details>
 <details><summary>Which scanners does it work with?<span class="pl" aria-hidden="true">+</span></summary><p>Any scanner already integrated with Vulnerability Response, such as Tenable, Qualys, Rapid7 and Tanium. It reads the detections and assets already imported, so it doesn't call the scanner directly.</p></details>
 <details><summary>Can we trust what it says?<span class="pl" aria-hidden="true">+</span></summary><p>Every proposal shows its reasoning and the source record for each fact (CI relationship, detection, change record), journaled as a work note on the VI.</p></details>
@@ -224,7 +222,7 @@
     <div class="cta">
       <div class="l">
         <h2 class="h2">Stop chasing fixes <span class="em-aqua">by hand.</span></h2>
-        <p>Schedule a 20-minute tailored demonstration in a dedicated ServiceNow sub-production sandbox and watch it work unassigned and stalled vulnerable items. Ideas, bugs, or the next problem you want it to handle are welcome too. Something broken? <a href="support.html">Contact support</a>.</p>
+        <p>Schedule a 20-minute tailored demonstration in a dedicated ServiceNow sub-production sandbox and watch it work unassigned and misrouted vulnerable items. Ideas, bugs, or the next problem you want it to handle are welcome too. Something broken? <a href="support.html">Contact support</a>.</p>
         <div class="actions"><a class="pill pill-white" href="#pricing">See pricing &#8594;</a></div>
       </div>
       <div class="r"><form class="form" name="feedback-vulnerability-remediation" method="POST" action="thanks.html" aria-label="Demo request and feedback form" data-netlify="true" netlify-honeypot="bot-field" data-site-form data-sent-label="Got it. We will email you">
@@ -248,6 +246,6 @@
   </div>
   <div class="wrap foot-legal">&copy; <span data-year>2026</span> Silmun · ServiceNow is a trademark of ServiceNow, Inc.</div>
 </footer>
-<script type="module" src="js/site.js?v=20261201a"></script>
+<script type="module" src="js/site.js?v=20261202a"></script>
   </body>
 </html>

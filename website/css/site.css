@@ -392,6 +392,7 @@ html.menu-open{overflow:hidden}
 
 /* ---------- use-case grid (agent pages) ---------- */
 .ucg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.ucg-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .uc{display:flex;flex-direction:column;gap:8px;text-align:left;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:150px;transition:border-color .2s,transform .2s}
 .uc:hover{border-color:#B9C4C1;transform:translateY(-2px)}
 .uc .n{font-family:var(--mono);font-size:12px;color:var(--teal)}
