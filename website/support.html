@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Support · Silmun</title>
     <meta name="description" content="Get help with Silmun's ServiceNow agents. Support tickets go directly to our engineering support team, with a guaranteed response within 1 business day.">
-    <link rel="canonical" href="https://silmun.com/support/">
+    <link rel="canonical" href="https://silmuninc.com/support.html">
     
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#F6F7F5">
@@ -14,8 +14,8 @@
     <meta property="og:site_name" content="Silmun">
     <meta property="og:title" content="Support · Silmun">
     <meta property="og:description" content="Get help with Silmun's ServiceNow agents. Support tickets go directly to our engineering support team, with a guaranteed response within 1 business day.">
-    <meta property="og:url" content="https://silmun.com/support/">
-    <meta property="og:image" content="https://silmun.com/og.png">
+    <meta property="og:url" content="https://silmuninc.com/support.html">
+    <meta property="og:image" content="https://silmuninc.com/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo');</script>
-    <link rel="stylesheet" href="css/site.css?v=20261202c">
+    <link rel="stylesheet" href="css/site.css?v=20261202d">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,7 @@
         <a class="isl-link" href="security.html">Security</a>
         <a class="isl-link" href="index.html#contact">Contact</a>
       </nav>
-      <a class="isl-cta" href="index.html#contact" data-event="Demo click">Book a demo</a>
+      <a class="isl-cta" href="index.html#contact" data-event="Contact click">Contact us</a>
     </div>
     <div class="isl-panel" id="isl-modules">
       <div class="isl-panel-in">
@@ -73,7 +73,7 @@
     <p class="msheet-sec" style="--d:4">Company</p>
     <div class="ms-co" style="--d:5"><a href="about.html">About us</a><a href="security.html">Security &amp; Trust</a><a href="support.html" aria-current="page">Support</a><a href="index.html#contact" data-menu-close>Contact</a></div>
   </nav>
-  <div class="msheet-cta" style="--d:6"><a class="pill-sheet" href="index.html#contact" data-menu-close data-event="Demo click" style="background:#72C49A;color:#0E2A31">Book a demo</a></div>
+  <div class="msheet-cta" style="--d:6"><a class="pill-sheet" href="index.html#contact" data-menu-close data-event="Contact click" style="background:#72C49A;color:#0E2A31">Contact us</a></div>
 </div>
 <main id="main" tabindex="-1">
 <section class="solo" style="padding-bottom:clamp(72px,9vw,120px)">
@@ -82,7 +82,7 @@
       <span class="eyebrow" style="align-self:flex-start"><span class="dot live"></span>Support · reply within 1 business day</span>
       <h1 class="h1 h1-sm">Need <span class="em">help?</span></h1>
       <p class="lede">Submit your technical inquiry below. Tickets are routed directly to our engineering support team with guaranteed 1 business day response.</p>
-      <!-- Open item: add "Or email us directly: <a href="mailto:...">...</a>" here once the support address is live. -->
+      <p class="note" style="margin:12px 0 0">Or email us directly: <a href="mailto:support@silmuninc.com">support@silmuninc.com</a></p>
       <div class="card sup-hub">
         <h2 class="sup-h">Support on every plan</h2>
         <dl class="sup-plans">
@@ -98,10 +98,10 @@
         </ul>
       </div>
     </div>
-    <div class="r"><form class="form bordered" name="support" method="POST" action="thanks.html" aria-label="Support request" data-netlify="true" netlify-honeypot="bot-field" data-site-form data-sent-label="Sent" data-sent-note="Got it. A copy is on its way to your inbox, and we'll reply there.">
+    <div class="r"><form class="form bordered" name="support" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" aria-label="Support request" data-site-form data-sent-label="Sent" data-sent-note="Got it. A copy is on its way to your inbox, and we'll reply there.">
   <input type="hidden" name="form-name" value="support">
-  <input type="hidden" name="subject" value="Support request">
-  <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <input type="hidden" name="_subject" value="Support request">
+  <p class="hp" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
   <div class="f"><label for="s-name">Name</label><input id="s-name" name="name" type="text" autocomplete="name"></div><div class="f"><label for="s-email">Work email</label><input id="s-email" name="email" type="email" autocomplete="email" required></div><div class="f"><label for="s-mod">Agent</label><select id="s-mod" name="agent"><option>Catalog Automation</option><option>Vulnerability Remediation</option></select></div><div class="f"><label for="s-sev">How bad is it?</label><select id="s-sev" name="severity"><option>Something is down</option><option>Broken, but I can work around it</option><option>Question or small issue</option></select></div><div class="f full"><label for="s-subj">Subject</label><input id="s-subj" name="subject_line" type="text" required></div><div class="f full"><label for="s-det">What happened?</label><textarea id="s-det" name="details" required></textarea></div>
   <div class="acts"><button class="pill pill-dark" type="submit"><span data-label>Send to support</span><span aria-hidden="true">&#8594;</span></button><span class="status" role="status" data-form-status></span></div>
 </form></div>
@@ -118,6 +118,6 @@
   </div>
   <div class="wrap foot-legal">&copy; <span data-year>2026</span> Silmun · ServiceNow is a trademark of ServiceNow, Inc.</div>
 </footer>
-<script type="module" src="js/site.js?v=20261202c"></script>
+<script type="module" src="js/site.js?v=20261202d"></script>
   </body>
 </html>

@@ -570,10 +570,11 @@ function initForms() {
       btn.disabled = true;
       if (status) { status.textContent = ''; status.classList.remove('err'); }
       try {
-        const res = await fetch('/', {
+        // Submissions go to Formspree (form.action), which emails them to support@silmuninc.com.
+        const res = await fetch(form.action, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(new FormData(form)).toString(),
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
         });
         if (!res.ok) throw new Error(String(res.status));
         if (label) label.textContent = sentLabel;
@@ -582,7 +583,7 @@ function initForms() {
         track('Form submit', { form: form.getAttribute('name') || '' });
       } catch {
         btn.disabled = false;
-        if (status) { status.classList.add('err'); status.textContent = 'That did not send. Please try again, or email us instead.'; }
+        if (status) { status.classList.add('err'); status.textContent = 'That did not send. Please try again, or email support@silmuninc.com.'; }
       }
     });
   });
