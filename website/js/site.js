@@ -41,7 +41,7 @@ function initMotionToggle() {
   render();
 }
 
-/* ---------- Island nav (desktop): sliding blob + Modules panel ---------- */
+/* ---------- Island nav (desktop): sliding blob + Agents panel ---------- */
 function initIsland() {
   document.querySelectorAll('[data-island]').forEach((isl) => {
     const btn = isl.querySelector('[data-island-toggle]');
@@ -170,6 +170,22 @@ function initReveal() {
   els.forEach((el) => io.observe(el));
 }
 
+/* The secondary demo button ("Change group", "Edit draft") must not approve.
+   It holds the demo where it is and says what the real button would do. */
+function showAltNote(btn, text) {
+  const host = btn.closest('.prop, .node.ask') || btn.parentElement;
+  let note = $('.alt-note', host);
+  if (!note) {
+    note = document.createElement('p');
+    note.className = 'alt-note';
+    note.setAttribute('role', 'status');
+    host.appendChild(note);
+  }
+  note.hidden = false;
+  note.textContent = text;
+}
+function hideAltNote(root) { $$('.alt-note', root).forEach((n) => { n.hidden = true; }); }
+
 /* ---------- Hero record demo (Home, Catalog) ---------- */
 const SCENS = {
   sec: {
@@ -178,7 +194,7 @@ const SCENS = {
     steps: ['Walked cmdb_rel_ci: lnx-pay-app-07 → Payments API (application service)', 'Resolved the support group on the application service: Linux Ops', 'Confirmed Linux Ops is active, with members and a manager to approve'],
     sum: '3 steps · 18s · evidence written to work notes',
     ask: 'Set assignment group to Linux Ops?', why: 'The CI has no support group. The application service it runs is supported by Linux Ops. Remediation target is in 7 days.',
-    go: 'Approve', alt: 'Change group', after: 'Assignment group set to Linux Ops. The agent will verify closure against the next scan import.',
+    go: 'Approve', alt: 'Change group', altNote: 'Sample only. In your instance this opens the assignment group field so you can pick another group. Nothing is written until you approve.', after: 'Assignment group set to Linux Ops. Journaled on the VI.',
     f: [['Assignment group', '(empty)', 'Linux Ops'], ['Remediation target', 'Nov 14, 2026'], ['Risk rating', '1 · Critical'], ['State', 'Open', 'Under Investigation']],
   },
   cat: {
@@ -187,7 +203,7 @@ const SCENS = {
     steps: ['Parsed the description into 2 hardware options', 'Drafted 4 variables with types, help text and mandatory flags', 'Checked sc_cat_item in Hardware for an existing match'],
     sum: '3 steps · 12s · draft only, nothing written to sc_cat_item',
     ask: 'Create catalog item “New Hire Laptop” in Hardware?', why: '4 variables: 1 Select Box (2 choices), 1 mandatory Multi Line Text. No duplicate found.',
-    go: 'Build Item', alt: 'Edit draft', after: 'Catalog item created with its variables. The request is linked to it.',
+    go: 'Build Item', alt: 'Edit draft', altNote: 'Sample only. In your instance this opens the draft so you can change any variable before anything is built.', after: 'Catalog item created with its variables. The request is linked to it.',
     f: [['Catalog item', '(none)', 'New Hire Laptop'], ['Category', 'Hardware'], ['Requested for', 'J. Rivera'], ['State', 'Open', 'Closed Complete']],
   },
 };
@@ -244,18 +260,24 @@ function initHeroDemo() {
       });
     };
     const advance = () => {
+      if (st.hold) return;
       const t = st.tick + 1;
       if (t === 10 && !st.ap) { st.tick = t; st.ap = true; }
-      else if (t >= 16) { st.tick = 0; st.ap = false; st.i = (st.i + 1) % keys.length; }
+      else if (t >= 16) { st.tick = 0; st.ap = false; st.i = (st.i + 1) % keys.length; hideAltNote(root); }
       else st.tick = t;
       render();
     };
     const start = () => { if (!reduced && !timer) timer = setInterval(advance, 800); };
     const stop = () => { clearInterval(timer); timer = 0; };
     $$('[data-pick]', root).forEach((b) => b.addEventListener('click', () => {
-      st.i = Number(b.dataset.pick); st.tick = reduced ? 6 : 0; st.ap = false; render();
+      st.i = Number(b.dataset.pick); st.tick = reduced ? 6 : 0; st.ap = false; st.hold = false; hideAltNote(root); render();
+    }));
+    $$('[data-alt]', root).forEach((b) => b.addEventListener('click', () => {
+      st.hold = true;
+      showAltNote(b, SCENS[keys[st.i]].altNote);
     }));
     $$('[data-approve]', root).forEach((b) => b.addEventListener('click', () => {
+      st.hold = false; hideAltNote(root);
       st.ap = true; st.tick = Math.max(st.tick, 10); render();
       const live = el('live'); if (live) live.textContent = 'Approved. ' + SCENS[keys[st.i]].after;
     }));
@@ -266,12 +288,10 @@ function initHeroDemo() {
 
 /* ---------- Home use-case tabs ---------- */
 const HOME_UCS = [
-  { tab: 'Find an owner', mod: 'Security Operations', title: 'Route orphaned VIs to the right group.', desc: 'When no assignment rule matches, it walks the CMDB relationship path from the CI to its application service and proposes the assignment group for approval.', agent: 'Vulnerability agent', rec: 'VIT0041187', steps: ['Walked cmdb_rel_ci from the CI to its application service', 'Resolved the service’s support group', 'Checked the group is active'], ask: 'Set assignment group to Linux Ops?', link: 'See all 8 Security Operations use cases', href: 'security-operations.html#usecases' },
-  { tab: 'Explain a stuck fix', mod: 'Security Operations', title: 'Name the blocker, not just the breach.', desc: 'It reads the linked change requests and remediation task history and reports why the fix is stuck, not just that the target was missed.', agent: 'Vulnerability agent', rec: 'VIT0039822', steps: ['Found CHG0032144 closed as Unsuccessful', 'Read the change’s close notes and work notes', 'Pulled the vendor workaround from the preferred solution'], ask: 'Apply the mitigation and reschedule the change?', link: 'See the Security Operations agent', href: 'security-operations.html' },
-  { tab: 'Verify a patch', mod: 'Security Operations', title: 'Patched, but still detected?', desc: 'The remediation task is Resolved, yet the scanner keeps reporting the detection, so the VI never auto-closes. It works out whether the fix failed or the scan is stale.', agent: 'Vulnerability agent', rec: 'VIT0039915', steps: ['Compared the detection’s last-found date with the change’s actual end', 'Found the last scan ran before the patch window', 'Confirmed the installed package is the fixed version'], ask: 'Request a targeted rescan of lnx-pay-app-07?', link: 'See the Security Operations agent', href: 'security-operations.html' },
-  { tab: 'Unclassed hardware', mod: 'Security Operations', title: 'Resolve Unclassed Hardware CIs.', desc: 'When a scanner asset fails every CI lookup rule, the IRE files it under Unclassed Hardware with no owner. It finds the real CI, or proposes the right class and support group.', agent: 'Vulnerability agent', rec: 'CI 10.4.18.22', steps: ['Searched for an existing CI by MAC and hostname: none', 'Fingerprinted ports and SNMP banner as a Cisco switch', 'Proposed class IP Switch, support group Network Ops'], ask: 'Reclassify to IP Switch, support group Network Ops?', link: 'See the Security Operations agent', href: 'security-operations.html' },
-  { tab: 'Build a catalog item', mod: 'ITSM', title: 'Description in, catalog item out.', desc: 'Describe the item in a sentence. It drafts the catalog item and its variables, with types, choices, help text and mandatory flags, for you to review.', agent: 'Catalog agent', rec: 'REQ0010442', steps: ['Parsed the options into a Select Box', 'Added help text and mandatory flags', 'Checked sc_cat_item for duplicates'], ask: 'Create “New Hire Laptop” in Hardware?', link: 'See the ITSM agent', href: 'catalog-automation.html' },
-  { tab: 'Catch duplicates', mod: 'ITSM', title: 'Stop catalog sprawl.', desc: 'Before it creates anything, it searches existing catalog items in the category for one that already covers the request.', agent: 'Catalog agent', rec: 'REQ0010471', steps: ['Searched active catalog items in Hardware', 'Matched “Office Chair · Standard”', 'Pointed the request at the existing item'], ask: 'Use the existing catalog item instead?', link: 'See the ITSM agent', href: 'catalog-automation.html' },
+  { tab: 'Empty assignment group', mod: 'Vulnerability Response', title: 'Fill the empty assignment group.', desc: 'When no assignment rule matches, it walks the CMDB relationship path from the CI to its application service and proposes the assignment group for approval.', agent: 'Vulnerability agent', rec: 'VIT0041187', steps: ['Walked cmdb_rel_ci from the CI to its application service', 'Resolved the service’s support group', 'Checked the group is active'], ask: 'Set assignment group to Linux Ops?', link: 'See all 5 Vulnerability Remediation use cases', href: 'security-operations.html#usecases' },
+  { tab: 'Remediate unclassed hardware', mod: 'Vulnerability Response', title: 'Resolve Unclassed Hardware CIs.', desc: 'When a scanner asset fails every CI lookup rule, the IRE files it under Unclassed Hardware with no owner. It finds the real CI, or proposes the right class and support group.', agent: 'Vulnerability agent', rec: 'CI 10.4.18.22', steps: ['Searched for an existing CI by MAC and hostname: none', 'Fingerprinted ports and SNMP banner as a Cisco switch', 'Proposed class IP Switch, support group Network Ops'], ask: 'Reclassify to IP Switch, support group Network Ops?', link: 'See the Vulnerability Remediation agent', href: 'security-operations.html' },
+  { tab: 'Build a catalog item', mod: 'Service Catalog', title: 'Description in, catalog item out.', desc: 'Describe the item in a sentence. It drafts the catalog item and its variables, with types, choices, help text and mandatory flags, for you to review.', agent: 'Catalog agent', rec: 'REQ0010442', steps: ['Parsed the options into a Select Box', 'Added help text and mandatory flags', 'Checked sc_cat_item for duplicates'], ask: 'Create “New Hire Laptop” in Hardware?', link: 'See the Catalog Automation agent', href: 'catalog-automation.html' },
+  { tab: 'Catch duplicates', mod: 'Service Catalog', title: 'Stop catalog sprawl.', desc: 'Before it creates anything, it searches existing catalog items in the category for one that already covers the request.', agent: 'Catalog agent', rec: 'REQ0010471', steps: ['Searched active catalog items in Hardware', 'Matched “Office Chair · Standard”', 'Pointed the request at the existing item'], ask: 'Use the existing catalog item instead?', link: 'See the Catalog Automation agent', href: 'catalog-automation.html' },
 ];
 
 function initTabs() {
@@ -337,60 +357,203 @@ function initTrace() {
       el('done').hidden = !ap;
     };
     const advance = () => {
+      if (st.hold) return;
       const t = st.tick + 1;
       if (t === 9 && !st.ap) { st.tick = t; st.ap = true; }
-      else if (t >= 15) { st.tick = 0; st.ap = false; }
+      else if (t >= 15) { st.tick = 0; st.ap = false; hideAltNote(root); }
       else st.tick = t;
       render();
     };
     const start = () => { if (!reduced && !timer) timer = setInterval(advance, 850); };
     const stop = () => { clearInterval(timer); timer = 0; };
+    $$('[data-alt]', root).forEach((b) => b.addEventListener('click', () => {
+      st.hold = true;
+      showAltNote(b, b.dataset.altNote);
+    }));
     $$('[data-approve]', root).forEach((b) => b.addEventListener('click', () => {
+      st.hold = false; hideAltNote(root);
       st.ap = true; st.tick = Math.max(st.tick, 9); render();
       el('live').textContent = 'Approved. Assignment group set to Linux Ops.';
     }));
-    el('replay').addEventListener('click', () => { st.tick = 0; st.ap = false; render(); stop(); start(); });
+    el('replay').addEventListener('click', () => { st.tick = 0; st.ap = false; st.hold = false; hideAltNote(root); render(); stop(); start(); });
     render();
     whileVisible(root, start, stop);
   });
 }
 
-/* ---------- Use-case grid + detail (agent pages) ---------- */
+/* ---------- Use-case data (agent pages) ---------- */
 const GRIDS = {
   secops: [
-    { name: 'No owner', short: 'No assignment rule matched. Resolves the assignment group from the CMDB.', plan: 'Essential', long: 'The VI came in from a scan import, no assignment rule matched, and the CI has no support group, so the item sits unassigned and the remediation target clock is already running. The agent walks the CMDB relationship path from the CI to the application service it supports and takes ownership from there.', steps: ['Walks cmdb_rel_ci from the CI to its application service', 'Resolves the support group on the service (or its service offering)', 'Checks the group is active and flags how much of the remediation target is left'], approve: 'the assignment group.', recs: ['sn_vul_vulnerable_item', 'cmdb_ci', 'cmdb_rel_ci', 'sys_user_group'] },
-    { name: 'Many teams', short: 'Sequences cross-team remediation tasks by CI dependency.', plan: 'Enterprise', long: 'Your remediation task rules already split one vulnerability into a task per assignment group: database, app tier, load balancer. Nothing orders them, so the app team patches before the database is ready and both changes fail. The agent reads the CI relationships between the tasks and proposes the order and the linked change requests.', steps: ['Reads the remediation tasks your task rules created for the vulnerability', 'Maps upstream/downstream dependencies between their CIs in cmdb_rel_ci', 'Proposes the sequence and a linked change request per task'], approve: 'the sequence and the change requests before any are raised.', recs: ['sn_vul_remediation_task', 'cmdb_rel_ci', 'change_request'] },
-    { name: 'Patch blocked', short: 'Finds a vendor mitigation when the change can’t go in.', plan: 'Pro', long: 'The linked change request was closed Unsuccessful, or it is stuck behind a change freeze or blackout window. The agent reads the change record and the vulnerability’s preferred solution to find an interim mitigation.', steps: ['Reads the linked change: state, close code, close notes, schedule conflicts', 'Pulls the preferred solution and its vendor workaround from Vulnerability Solution Management', 'Drafts the mitigation steps and a rescheduled change'], approve: 'the mitigation and the rescheduled change.', recs: ['change_request', 'sn_vul_vulnerable_item', 'Solution'] },
-    { name: 'No patch yet', short: 'Builds the exception request with the evidence attached.', plan: 'Enterprise', long: 'The vendor has not shipped a fix. The agent prepares a deferral through Exception Management, with reason “Fix unavailable”, the exposure analysis and the compensating controls an approver needs. It never approves its own request.', steps: ['Confirms no solution record fixes the affected version', 'Gathers exposure, exploitability and compensating controls', 'Drafts the exception request with an expiry date; the VI moves to In Review while it is pending'], approve: 'the exception request, through your two-level approval. Never auto-approved.', recs: ['Exception request', 'sn_vul_vulnerable_item', 'sysapproval_approver'] },
-    { name: 'Wrong CI match', short: 'Catches VIs a lookup rule attached to the wrong CI.', plan: 'Pro', long: 'A CI lookup rule matched the scanner’s discovered item on IP address, but that address was reassigned by DHCP. Now the VIs sit on the wrong CI and route to the wrong team. The agent compares the discovered item’s hostname, FQDN and MAC with the matched CI and finds the right one.', steps: ['Compares the discovered item’s hostname, FQDN and MAC with the matched CI', 'Finds the CI that actually matches, and when it was last discovered', 'Proposes re-pointing the discovered item, and flags the lookup rule order'], approve: 'the re-match before the VIs move.', recs: ['Discovered item', 'cmdb_ci', 'CI lookup rules'] },
-    { name: 'Stalled task', short: 'Finds why a remediation task breached its target.', plan: 'Pro', long: 'The remediation task is past its remediation target. Instead of another overdue notification, the agent reads the task history and its linked records to name the actual blocker.', steps: ['Reads the task’s work notes, state history and linked changes', 'Names the blocker: freeze, failed change, missing owner, dependency', 'Proposes the next step and who should take it'], approve: 'the next step and any reassignment.', recs: ['sn_vul_remediation_task', 'change_request', 'Work notes'] },
-    { name: 'Patched, still open', short: 'Finds why a Resolved fix is still detected.', plan: 'Essential', long: 'VIs close as Fixed on their own once a scan stops detecting them. This one hasn’t: the remediation task is Resolved, but the detection keeps coming back. Usually the scan predates the patch, ran unauthenticated, or the host is waiting on a reboot. The agent works out which.', steps: ['Compares the detection’s last-found date with the change’s actual end', 'Checks installed vs. fixed version and whether the scan was authenticated', 'Flags a stale scan or pending reboot, with the evidence attached'], approve: 'a targeted rescan, or reopening the remediation task.', recs: ['sn_vul_vulnerable_item', 'Detection', 'sn_vul_remediation_task'] },
-    { name: 'Unclassed hardware', short: 'Resolves CIs the IRE filed under Unclassed Hardware.', plan: 'Essential', long: 'The scanner asset failed every CI lookup rule (host ID, FQDN, NetBIOS, IP), so the IRE created a new CI in the Unclassed Hardware class. It has no support group, so its VIs have no owner, and it is often a duplicate of a CI you already have. The agent finds the real CI, or works out what the device is.', steps: ['Searches for an existing CI by MAC address, serial number and hostname', 'If none, fingerprints OS, open ports and banners to a CI class', 'Proposes merging into the existing CI, or reclassifying with a support group'], approve: 're-pointing the VIs to the existing CI, or the reclassification and support group.', recs: ['cmdb_ci_unclassed_hardware', 'Discovered item', 'cmdb_ci'] },
+    { name: 'Empty assignment group', video: 'media/empty-assignment-group.mp4', short: 'No assignment rule matched. Resolves the assignment group from the CMDB.', plan: 'Essential', long: 'The VI came in from a scan import, no assignment rule matched, and the CI has no support group, so the item sits unassigned and the remediation target clock is already running. The agent walks the CMDB relationship path from the CI to the application service it supports and takes ownership from there.', steps: ['Walks cmdb_rel_ci from the CI to its application service', 'Resolves the support group on the service (or its service offering)', 'Checks the group is active and flags how much of the remediation target is left'], approve: 'the assignment group.', recs: ['sn_vul_vulnerable_item', 'cmdb_ci', 'cmdb_rel_ci', 'sys_user_group'] },
+    { name: 'Split remediation task', video: 'media/split-remediation-task.mp4', short: 'Sequences cross-team remediation tasks by CI dependency.', plan: 'Enterprise', long: 'Your remediation task rules already split one vulnerability into a task per assignment group: database, app tier, load balancer. Nothing orders them, so the app team patches before the database is ready and both changes fail. The agent reads the CI relationships between the tasks and proposes the order and the linked change requests.', steps: ['Reads the remediation tasks your task rules created for the vulnerability', 'Maps upstream/downstream dependencies between their CIs in cmdb_rel_ci', 'Proposes the sequence and a linked change request per task'], approve: 'the sequence and the change requests before any are raised.', recs: ['sn_vul_remediation_task', 'cmdb_rel_ci', 'change_request'] },
+    { name: 'Suggest CI', video: '', short: 'Catches VIs a lookup rule attached to the wrong CI.', plan: 'Pro', long: 'A CI lookup rule matched the scanner’s discovered item on IP address, but that address was reassigned by DHCP. Now the VIs sit on the wrong CI and route to the wrong team. The agent compares the discovered item’s hostname, FQDN and MAC with the matched CI and finds the right one.', steps: ['Compares the discovered item’s hostname, FQDN and MAC with the matched CI', 'Finds the CI that actually matches, and when it was last discovered', 'Proposes re-pointing the discovered item, and flags the lookup rule order'], approve: 'the re-match before the VIs move.', recs: ['Discovered item', 'cmdb_ci', 'CI lookup rules'] },
+    { name: 'Remediate unclassed hardware', video: 'media/remediate-unclassed-hardware.mp4', short: 'Resolves CIs the IRE filed under Unclassed Hardware.', plan: 'Essential', long: 'The scanner asset failed every CI lookup rule (host ID, FQDN, NetBIOS, IP), so the IRE created a new CI in the Unclassed Hardware class. It has no support group, so its VIs have no owner, and it is often a duplicate of a CI you already have. The agent finds the real CI, or works out what the device is.', steps: ['Searches for an existing CI by MAC address, serial number and hostname', 'If none, fingerprints OS, open ports and banners to a CI class', 'Proposes merging into the existing CI, or reclassifying with a support group'], approve: 're-pointing the VIs to the existing CI, or the reclassification and support group.', recs: ['cmdb_ci_unclassed_hardware', 'Discovered item', 'cmdb_ci'] },
+    { name: 'Summarization', video: 'media/summarization.mp4', short: 'Turns a vulnerability or remediation task into one readable summary.', plan: 'Pro', long: 'Understanding one finding means reading every field and work note on the record. Select Summarize and the agent writes a structured overview of what is documented: risk and impact, the affected asset or component, remediation guidance and recent progress, with the next action. It works on four record types: Remediation Task, Application Remediation Task, Vulnerable Item and Application Vulnerable Item.', steps: ['Reads the record’s fields, risk details and recent work notes', 'Writes a structured summary: risk and impact, affected asset, remediation and progress', 'Shows it in a summary card on the record to copy, regenerate or collapse'], approve: 'nothing. It only reads: it never changes the record, accepts risk or closes a vulnerability. You decide what to do with the summary.', recs: ['Remediation Task', 'Application Remediation Task', 'Vulnerable Item', 'Application Vulnerable Item'] },
   ],
 };
 
+/* Muted demo video inside a .mframe. Plays while in view, pauses out of view, and never
+   autoplays when motion is paused (site toggle) or reduced. The pause/play buttons are the
+   user's override. Returns { el, setSource, seek }. */
+function mediaFrame(frame, { onEnd, onTick } = {}) {
+  const v = $('video', frame), ctl = $('.mf-ctl', frame), big = $('.mf-big', frame);
+  const st = { inView: false, user: null, failed: false, hasSrc: !!v.getAttribute('src'), raf: 0 };
+  const blocked = () => st.user === 'pause' || (st.user !== 'play' && (reduced || motion.paused || st.failed));
+  const tick = () => { onTick?.(v.currentTime, v.duration); if (!v.paused && !v.ended) st.raf = requestAnimationFrame(tick); };
+  // Fullscreen button (created here so both pages share one markup). Element fullscreen keeps our controls
+  // visible; iOS Safari only supports video fullscreen, so fall back to that.
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const canFs = !!(frame.requestFullscreen || frame.webkitRequestFullscreen || v.webkitEnterFullscreen);
+  const FS_IN = '<svg class="i-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const FS_OUT = '<svg class="i-collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v4a1 1 0 0 1-1 1H4M20 9h-4a1 1 0 0 1-1-1V4M15 20v-4a1 1 0 0 1 1-1h4M4 15h4a1 1 0 0 1 1 1v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let fs = null;
+  if (canFs) {
+    fs = document.createElement('button');
+    fs.type = 'button'; fs.className = 'mf-ctl mf-fs'; fs.hidden = true;
+    fs.setAttribute('aria-pressed', 'false'); fs.setAttribute('aria-label', 'Enter full screen');
+    fs.innerHTML = FS_IN + FS_OUT;
+    frame.appendChild(fs);
+  }
+  const isFs = () => fsEl() === frame || !!v.webkitDisplayingFullscreen;
+  const toggleFs = () => {
+    if (isFs()) {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (fsEl() && ex) { const r = ex.call(document); if (r && r.catch) r.catch(() => {}); }
+      else if (v.webkitExitFullscreen) v.webkitExitFullscreen();
+      return;
+    }
+    const rq = frame.requestFullscreen || frame.webkitRequestFullscreen;
+    if (rq) { const r = rq.call(frame); if (r && r.catch) r.catch(() => { if (v.webkitEnterFullscreen) try { v.webkitEnterFullscreen(); } catch (e) {} }); }
+    else if (v.webkitEnterFullscreen) try { v.webkitEnterFullscreen(); } catch (e) {}
+  };
+  const renderFs = () => {
+    if (!fs) return;
+    const on = isFs();
+    fs.setAttribute('aria-pressed', String(on));
+    fs.setAttribute('aria-label', on ? 'Exit full screen' : 'Enter full screen');
+    frame.classList.toggle('is-fs', fsEl() === frame);
+  };
+  fs?.addEventListener('click', toggleFs);
+  v.addEventListener('dblclick', toggleFs);
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach((n) => document.addEventListener(n, renderFs));
+  v.addEventListener('webkitbeginfullscreen', renderFs);
+  v.addEventListener('webkitendfullscreen', renderFs);
+  const render = () => {
+    const b = blocked(), live = st.hasSrc && !frame.classList.contains('is-error');
+    if (fs) fs.hidden = !live;
+    if (ctl) { ctl.hidden = !live; ctl.setAttribute('aria-pressed', String(b)); ctl.setAttribute('aria-label', b ? 'Play video' : 'Pause video'); }
+    if (big) big.hidden = !(live && b);
+  };
+  const sync = () => {
+    render();
+    if (!st.hasSrc) return;
+    if (st.inView && !document.hidden && !blocked()) {
+      const p = v.play();
+      if (p && p.catch) p.catch((e) => { if (e && e.name === 'NotAllowedError') { st.failed = true; render(); } });
+    } else v.pause();
+  };
+  const toggle = () => { st.user = blocked() ? 'play' : 'pause'; st.failed = false; sync(); };
+  ctl?.addEventListener('click', toggle);
+  big?.addEventListener('click', toggle);
+  v.addEventListener('playing', () => { cancelAnimationFrame(st.raf); tick(); });
+  v.addEventListener('pause', () => cancelAnimationFrame(st.raf));
+  v.addEventListener('timeupdate', () => onTick?.(v.currentTime, v.duration));
+  v.addEventListener('seeked', () => onTick?.(v.currentTime, v.duration));
+  v.addEventListener('ended', () => { onTick?.(v.duration, v.duration); onEnd?.(); });
+  v.addEventListener('error', () => { if (st.hasSrc) { frame.classList.add('is-error'); render(); } });
+  motion.subs.push(() => { st.user = null; st.failed = false; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { st.inView = e.isIntersecting; sync(); }), { threshold: 0.35 }).observe(frame);
+  else st.inView = true;
+  render();
+  return {
+    el: v,
+    // src null = nothing to play (a static panel is showing). Only the active clip is ever loaded.
+    setSource(src, poster) {
+      st.user = null; st.failed = false; st.hasSrc = !!src;
+      frame.classList.toggle('is-error', false);
+      v.pause();
+      if (src) { v.poster = poster || ''; v.src = src; v.load(); }
+      else { v.removeAttribute('src'); v.removeAttribute('poster'); v.load(); }
+      v.hidden = !src;
+      sync();
+    },
+    seek(t) {
+      st.user = 'play'; st.failed = false;
+      const go = () => { v.currentTime = t; };
+      if (v.readyState > 0) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+      sync();
+    },
+  };
+}
+
+const posterOf = (src) => src.replace(/\.mp4$/, '.jpg');
+
+/* ---------- Use-case player (agent pages) ---------- */
 function initGrid() {
   $$('[data-uc-grid]').forEach((root) => {
     const data = GRIDS[root.dataset.ucGrid];
-    const btns = $$('.uc', root);
+    const rows = $$('.ucr', root);
     const d = $('[data-detail]', root);
-    const pick = (i) => {
-      const u = data[i], n = String(i + 1).padStart(2, '0');
-      btns.forEach((b, k) => { b.setAttribute('aria-pressed', String(k === i)); $('.more', b).textContent = k === i ? 'Showing below ↓' : 'See how it works →'; });
+    const frame = $('[data-mframe]', root);
+    const panel = $('.mf-panel', frame);
+    let cur = 0, pinned = false;
+    // Auto-advance goes to the next use case that has a video (wrapping); the no-video one is skipped.
+    const next = () => { for (let k = 1; k <= data.length; k++) { const j = (cur + k) % data.length; if (data[j].video) return j; } return cur; };
+    const prog = (t, dur) => { const r = rows[cur] && $('.prog i', rows[cur]); if (r) r.style.setProperty('--p', dur > 0 ? String(Math.min(1, t / dur)) : '0'); };
+    const trace = (u) => `<div class="trace" role="img" aria-label="${u.name}: ${u.steps.join('. ')}">${u.steps.map((s, k) => `${k ? `<span class="wire" aria-hidden="true" style="--i:${k}"></span>` : ''}<div class="node${k === u.steps.length - 1 ? ' hit' : ''}" style="--i:${k}"><span class="ic">${['MAP', 'FIND', 'FIX'][k] || ''}</span><span class="kv"><span>${s}</span></span></div>`).join('')}</div><p class="mf-note">Recording coming soon</p>`;
+    const player = mediaFrame(frame, { onTick: (t, dur) => prog(t, dur), onEnd: () => { if (!pinned) pick(next(), false); } });
+    function pick(i, byUser) {
+      cur = i;
+      if (byUser) pinned = true;
+      const u = data[i];
+      rows.forEach((b, k) => { b.setAttribute('aria-pressed', String(k === i)); $('.prog i', b).style.setProperty('--p', '0'); });
+      const row = rows[i], strip = row.parentElement;
+      if (strip.scrollWidth > strip.clientWidth && innerWidth < 1000) strip.scrollTo({ left: row.offsetLeft - (strip.clientWidth - row.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+      const hasSide = u.approve || u.recs.length;
       d.innerHTML = `
-        <div class="vid fade"><div class="video" role="img" aria-label="Video placeholder: how the agent handles ${u.name}"><span class="play" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M3 2 L20 12 L3 22 Z" fill="#0E2A31"/></svg></span><span class="lab">[VIDEO] ${n} · ${u.name} · how it works</span></div></div>
-        <div class="txt fade">
-          <div class="chips"><span class="chip c-mint">Use case ${n}</span><span class="chip c-grey">${u.plan} plan</span></div>
-          <h3 class="h3">${u.name}</h3><p>${u.long}</p>
-          <div>${u.steps.map((s, k) => `<div class="dstep"><span class="k">0${k + 1}</span><span>${s}</span></div>`).join('')}</div>
-          <div class="youok"><b>You approve:</b> ${u.approve}</div>
-          <div class="recs"><span>Tables it touches</span>${u.recs.map((r) => `<span class="chip c-grey">${r}</span>`).join('')}</div>
-        </div>`;
+        <div class="ucd-h fade"><h3 class="h3">${u.name}</h3><span class="chip c-grey">${u.plan} plan</span></div>
+        <p class="fade">${u.long}</p>
+        ${u.steps.length || hasSide ? `<div class="ucd-cols fade${u.steps.length && hasSide ? ' two' : ''}">
+          ${u.steps.length ? `<div>${u.steps.map((s, k) => `<div class="dstep"><span class="k">0${k + 1}</span><span>${s}</span></div>`).join('')}</div>` : ''}
+          ${hasSide ? `<div class="ucd-side">
+            ${u.approve ? `<div class="youok"><b>You approve:</b> ${u.approve}</div>` : ''}
+            ${u.recs.length ? `<div class="recs"><span>Tables it touches</span>${u.recs.map((r) => `<span class="chip c-grey">${r}</span>`).join('')}</div>` : ''}
+          </div>` : ''}
+        </div>` : ''}`;
+      player.el.setAttribute('aria-label', `${u.name}: silent screen recording`);
+      if (u.video) { panel.hidden = true; panel.innerHTML = ''; player.el.loop = pinned; player.setSource(u.video, posterOf(u.video)); }
+      else { panel.hidden = false; panel.innerHTML = trace(u); player.setSource(null); }
+    }
+    rows.forEach((b, i) => {
+      b.classList.toggle('nov', !data[i].video);
+      b.addEventListener('click', () => pick(i, true));
+      b.addEventListener('keydown', (e) => {
+        const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: rows.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        rows[(to + rows.length) % rows.length].focus();
+      });
+    });
+    // The static HTML already shows the first use case: attach its clip lazily without re-rendering.
+    player.el.loop = false;
+    player.setSource(data[0].video, posterOf(data[0].video));
+  });
+}
+
+/* ---------- Demo video with chapters (catalog page) ---------- */
+function initChapters() {
+  $$('[data-chapters]').forEach((root) => {
+    const frame = $('[data-mframe]', root);
+    const chaps = $$('.pbtn[data-t]', root);
+    // Chapter start times are read from data-t on each button (seconds).
+    const mark = (t) => {
+      let a = 0;
+      chaps.forEach((b, k) => { if (t + 0.25 >= (Number(b.dataset.t) || 0)) a = k; });
+      chaps.forEach((b, k) => { if (k === a) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     };
-    btns.forEach((b, i) => b.addEventListener('click', () => {
-      pick(i);
-      if (innerWidth < 1000) d.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-    }));
+    const player = mediaFrame(frame, { onTick: (t) => mark(t) });
+    chaps.forEach((b) => b.addEventListener('click', () => { const t = Number(b.dataset.t) || 0; player.seek(t); mark(t); }));
   });
 }
 
@@ -407,10 +570,11 @@ function initForms() {
       btn.disabled = true;
       if (status) { status.textContent = ''; status.classList.remove('err'); }
       try {
-        const res = await fetch('/', {
+        // Submissions go to Formspree (form.action), which emails them to support@silmuninc.com.
+        const res = await fetch(form.action, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(new FormData(form)).toString(),
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
         });
         if (!res.ok) throw new Error(String(res.status));
         if (label) label.textContent = sentLabel;
@@ -419,7 +583,7 @@ function initForms() {
         track('Form submit', { form: form.getAttribute('name') || '' });
       } catch {
         btn.disabled = false;
-        if (status) { status.classList.add('err'); status.textContent = 'That did not send. Please try again, or email us instead.'; }
+        if (status) { status.classList.add('err'); status.textContent = 'That did not send. Please try again, or email support@silmuninc.com.'; }
       }
     });
   });
@@ -442,5 +606,6 @@ initHeroDemo();
 initTabs();
 initTrace();
 initGrid();
+initChapters();
 initForms();
 initEvents();
